@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covid long à l'écran — catalogue</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1a2233;--muted:#5b6b7f;--card:#ffffff;--border:#e2e8f0;--soft:#eef2f7;--accent:#0f766e;--accent-soft:#d9f0ee;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--red:#b91c1c;--red-soft:#fee2e2;--blue:#1d4ed8;--blue-soft:#dbeafe;--shadow:0 1px 3px rgba(16,24,40,.08)}
+[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--border:#334155;--soft:#273449;--accent:#2dd4bf;--accent-soft:#134e4a;--green:#4ade80;--green-soft:#14532d;--amber:#fbbf24;--amber-soft:#451a03;--red:#f87171;--red-soft:#450a0a;--blue:#60a5fa;--blue-soft:#1e3a8a;--shadow:0 1px 3px rgba(0,0,0,.4)}
+@media (prefers-color-scheme:dark){[data-theme="auto"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--border:#334155;--soft:#273449;--accent:#2dd4bf;--accent-soft:#134e4a;--green:#4ade80;--green-soft:#14532d;--amber:#fbbf24;--amber-soft:#451a03;--red:#f87171;--red-soft:#450a0a;--blue:#60a5fa;--blue-soft:#1e3a8a;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+header{padding:28px 24px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}h1 .accent{color:var(--accent)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:6px;max-width:760px}
+#themeBtn{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+#themeBtn:hover{border-color:var(--accent)}
+.stats{max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--muted);box-shadow:var(--shadow)}
+.chip b{color:var(--fg);font-size:14px}.chip .accent{color:var(--accent)}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);display:flex;gap:4px;padding:10px 24px;max-width:1280px;margin:0 auto;overflow-x:auto}
+.tabs button{background:transparent;border:none;color:var(--muted);font-size:14px;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--fg);background:var(--soft)}
+.tabs button.active{background:var(--accent);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.toolbar input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg);font-size:14px}
+.toolbar select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg);font-size:13px}
+.toolbar input:focus,.toolbar select:focus{outline:2px solid var(--accent);outline-offset:1px}
+#resultCount{color:var(--muted);font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted)}
+.flag{font-size:20px;line-height:1}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-green{background:var(--green-soft);color:var(--green)}.b-amber{background:var(--amber-soft);color:var(--amber)}.b-red{background:var(--red-soft);color:var(--red)}.b-blue{background:var(--blue-soft);color:var(--blue)}.b-grey{background:var(--soft);color:var(--muted)}
+.card h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.episode{font-size:14px;color:var(--fg);font-weight:600}
+.meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
+.desc{font-size:14px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-sm{font-size:11.5px;padding:2px 9px;border-radius:7px;background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.avert{background:var(--amber-soft);border-left:3px solid var(--amber);color:var(--amber);padding:8px 11px;border-radius:8px;font-size:12.5px}
+.avert b{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:6px}
+.links a{color:var(--accent);font-size:12.5px;text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:8px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:var(--soft)}
+tr:last-child td{border-bottom:none}
+td a{color:var(--accent);text-decoration:none;word-break:break-all}td a:hover{text-decoration:underline}
+.toolbar-sources{margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap}
+.toolbar-sources input{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg);font-size:14px}
+.rech{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rech .head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.rech .dom{font-weight:700;font-size:14px}
+.rech p{margin:4px 0;font-size:13px}
+.rech .lbl{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.about{max-width:820px}
+.about h2{font-size:19px;margin:26px 0 8px}.about h2:first-child{margin-top:0}
+.about p,.about li{font-size:14px;color:var(--fg)}
+.about .note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px;box-shadow:var(--shadow)}
+.about ul{padding-left:20px}
+footer{max-width:1280px;margin:0 auto;padding:20px 24px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
+.empty{padding:48px 20px;text-align:center;color:var(--muted);font-size:14px}
+.kbd{font-family:ui-monospace,monospace;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:11px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header{padding:20px 16px 14px}.tabs,main,.stats,footer{padding-left:16px;padding-right:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Covid long <span class="accent">à l'écran</span></h1>
+    <div class="subtitle" id="subtitle"></div>
+  </div>
+  <button id="themeBtn" title="Changer de thème">◐ Thème</button>
+</header>
+<section class="stats" id="stats"></section>
+<nav class="tabs" id="tabs">
+  <button data-tab="catalogue" class="active">Catalogue</button>
+  <button data-tab="pistes">Pistes</button>
+  <button data-tab="sources">Sources</button>
+  <button data-tab="recherches">Recherches</button>
+  <button data-tab="about">À propos</button>
+</nav>
+<main>
+  <section id="tab-catalogue">
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Rechercher (programme, épisode, description, diffuseur…) — touche /">
+      <select id="fPays"><option value="">Tous les pays</option></select>
+      <select id="fCat"><option value="">Toutes catégories</option></select>
+      <select id="fPreuve"><option value="">Tous niveaux de preuve</option></select>
+      <select id="fNomme"><option value="">Covid long nommé : tous</option></select>
+      <select id="fSort">
+        <option value="date-desc">Date ↓ (récent d'abord)</option>
+        <option value="date-asc">Date ↑</option>
+        <option value="programme">Programme A→Z</option>
+        <option value="pays">Pays</option>
+      </select>
+      <button id="resetBtn" style="background:var(--card);color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:13px">Réinitialiser</button>
+    </div>
+    <div id="resultCount"></div>
+    <div class="grid" id="cards"></div>
+  </section>
+  <section id="tab-pistes" hidden><div class="grid" id="pistesList"></div></section>
+  <section id="tab-sources" hidden>
+    <div class="toolbar-sources"><input type="search" id="sq" placeholder="Filtrer les sources (éditeur, type, URL…)"></div>
+    <div style="overflow-x:auto"><table id="sourcesTable"></table></div>
+  </section>
+  <section id="tab-recherches" hidden><div id="rechList"></div></section>
+  <section id="tab-about" hidden><div class="about" id="about"></div></section>
+</main>
+<footer id="footer"></footer>
+<script>
+const DATA = {
+ "entries": [
+  {
+   "id": "CL001",
+   "pays": "DE",
+   "categorie": "Fiction - intrigue",
+   "programme": "In aller Freundschaft",
+   "episode": "Niemand schafft's allein",
+   "saison": "S29E27",
+   "diffuseur": "ARD",
+   "date": "2026-11-24",
+   "description": "Une mère seule s'épuise à financer les soins de sa fille Lotta, non pris en charge par l'assurance.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Date de diffusion résolue : 24/11/2026 (Moviepilot, page ouverte) ; second synopsis à recouper",
+   "sources": [
+    "S001",
+    "S060"
+   ],
+   "url1": "https://www.wunschliste.de/episode/1919396/in-aller-freundschaft-niemand-schaffts-allein",
+   "url2": "https://www.moviepilot.de/serie/in-aller-freundschaft/episodenguide",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL002",
+   "pays": "DE",
+   "categorie": "Fiction - intrigue",
+   "programme": "Der Bergdoktor",
+   "episode": "Schmelzpunkte",
+   "saison": "S19E05",
+   "diffuseur": "ZDF",
+   "date": "2026-02-05",
+   "description": "Post-Covid de Melanie : son épouse Anni, seule aidante et seule source de revenus, s'effondre à son tour.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Première TV en Autriche (ORF 2) le 2026-02-04",
+   "sources": [
+    "S002",
+    "S003"
+   ],
+   "url1": "https://www.fernsehserien.de/der-bergdoktor/episodenguide/staffel-19/8637",
+   "url2": "https://www.imdb.com/title/tt39229335/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL003",
+   "pays": "US",
+   "categorie": "Fiction - intrigue",
+   "programme": "Grey's Anatomy",
+   "episode": "Saison 17, dont « I'm Still Standing »",
+   "saison": "S17 (E16)",
+   "diffuseur": "ABC",
+   "date": "2021",
+   "description": "Meredith Grey développe un Covid long après son coma ; impact sur son travail et sa famille. Abandonné la saison suivante.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date exacte de l'E16 ; quels autres épisodes de la S17 et de Station 19 le mentionnent",
+   "sources": [
+    "S004",
+    "S005"
+   ],
+   "url1": "https://journals.openedition.org/tvseries/9079",
+   "url2": "https://www.huffpost.com/entry/tv-shows-world-without-covid-greys-anatomy_n_61d86d8fe4b0d637aea1419e",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL004",
+   "pays": "US",
+   "categorie": "Fiction - intrigue",
+   "programme": "Chicago Med",
+   "episode": "May Your Choices Reflect Hope, Not Fear",
+   "saison": "S07E16",
+   "diffuseur": "NBC",
+   "date": "2022-03-16",
+   "description": "Le Dr Halstead suit un patient aux symptômes de Covid long.",
+   "tonalite": "À déterminer",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Tonalité et issue de l'intrigue (visionnage ou transcription)",
+   "sources": [
+    "S006"
+   ],
+   "url1": "https://thetvdb.com/series/chicago-med/episodes/8985700",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL005",
+   "pays": "US",
+   "categorie": "Fiction - intrigue",
+   "programme": "The Good Doctor",
+   "episode": "A Blip",
+   "saison": "S06E18",
+   "diffuseur": "ABC",
+   "date": "2023-04-03",
+   "description": "Patiente Harper : brouillard mental huit mois après l'infection ; une cardiopathie congénitale est découverte en plus.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Le Covid long est-il validé ou remplacé par l'autre diagnostic ? (visionnage)",
+   "sources": [
+    "S007",
+    "S008"
+   ],
+   "url1": "https://www.whattowatch.com/news/the-good-doctor-season-6-episode-18-recap-shaun-faces-his-fears-about-fatherhood",
+   "url2": "https://youmakememore.net/season-6-recap-6x18-a-blip/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL006",
+   "pays": "US",
+   "categorie": "Fiction - intrigue",
+   "programme": "Curb Your Enthusiasm",
+   "episode": "The Colostomy Bag",
+   "saison": "S12E08",
+   "diffuseur": "HBO",
+   "date": "2024-03-24",
+   "description": "Richard Lewis a perdu l'odorat à cause d'un Covid long et ne sent pas le fromage oublié dans sa voiture.",
+   "tonalite": "Comique neutre",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date résolue : 24/03/2024 (recherche web : IMDb, Scraps from the Loft — pages non ouvertes) ; formulation exacte de la réplique à vérifier (transcription)",
+   "sources": [
+    "S009",
+    "S010"
+   ],
+   "url1": "https://www.thereviewgeek.com/curbyourenthusiasm-s12e8review/",
+   "url2": "https://www.hollywoodreporter.com/tv/tv-features/curb-your-enthusiasm-conan-obrien-clearance-hollywood-story-1235862092/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL007",
+   "pays": "US",
+   "categorie": "Fiction - réplique",
+   "programme": "Rick and Morty",
+   "episode": "Jer Bud",
+   "saison": "S09E05",
+   "diffuseur": "Adult Swim",
+   "date": "2026-06-21",
+   "description": "Space Beth, après un oubli, se demande si elle a un Covid long.",
+   "tonalite": "Comique neutre",
+   "place": "Allusion",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Citation exacte (transcription)",
+   "sources": [
+    "S011"
+   ],
+   "url1": "https://rickandmorty.fandom.com/wiki/Jer_Bud",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL008",
+   "pays": "DE",
+   "categorie": "Satire / sketch TV",
+   "programme": "ZDF Magazin Royale",
+   "episode": "Chronisch krank, aber niemand glaubt dir",
+   "saison": "",
+   "diffuseur": "ZDF",
+   "date": "2024-08-30",
+   "description": "Émission entière. Critique de Jakob Augstein et du Pr Kleinschnitz ; soutien aux malades.",
+   "tonalite": "Militant / soutien",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Titre et date (30/08/2024) confirmés par recherche web (fernsehserien.de, TheTVDB — pages non ouvertes, accès automatisé bloqué) ; lien ZDF Mediathek officiel à ajouter",
+   "sources": [
+    "S012",
+    "S013"
+   ],
+   "url1": "https://www.gmx.net/magazine/unterhaltung/tv-shows/tee-gut-boehmermann-thematisiert-long-covid-ignoranz-40071938",
+   "url2": "https://s4me.info/threads/german-late-night-comedian-jan-b%C3%B6hmermann-covered-me-cfs-and-long-covid.40007/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL009",
+   "pays": "US",
+   "categorie": "Satire / sketch TV",
+   "programme": "Saturday Night Live",
+   "episode": "Post-Quarantine Conversation",
+   "saison": "",
+   "diffuseur": "NBC",
+   "date": "2021",
+   "description": "Difficultés de socialisation après confinement ; lien au Covid long suggéré par The Sick Times.",
+   "tonalite": "Comique neutre",
+   "place": "Implicite",
+   "nomme": "Non",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Interprétation d'une seule autrice",
+   "sources": [
+    "S014"
+   ],
+   "url1": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL010",
+   "pays": "US",
+   "categorie": "Satire / sketch TV",
+   "programme": "Saturday Night Live",
+   "episode": "Post-COVID Gameshow",
+   "saison": "",
+   "diffuseur": "NBC",
+   "date": "2022-04",
+   "description": "Selon The Sick Times, évoque le Covid long sans le nommer.",
+   "tonalite": "Comique neutre",
+   "place": "Implicite",
+   "nomme": "Non",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Interprétation d'une seule autrice ; mois (avril 2022) confirmé par S014",
+   "sources": [
+    "S014"
+   ],
+   "url1": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL011",
+   "pays": "US",
+   "categorie": "Satire / sketch TV",
+   "programme": "Saturday Night Live",
+   "episode": "Weekend Update — « Trump will live on in all of us in the form of long COVID »",
+   "saison": "S52E05",
+   "diffuseur": "NBC",
+   "date": "2026-11-08",
+   "description": "Nomme le Covid long en le comparant au trumpisme ; comparaison contestée par l'autrice de l'article.",
+   "tonalite": "Moqueur / contesté",
+   "place": "Allusion",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Segment identifié : Weekend Update (recap Vulture via recherche, page non ouverte : accès bloqué) ; S52E05, animée par Druski, 08/11/2026 — à visionner pour confirmation",
+   "sources": [
+    "S014",
+    "S061"
+   ],
+   "url1": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "url2": "https://www.vulture.com/article/saturday-night-live-recap-snl-season-52-episode-5-druski.html",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL012",
+   "pays": "US",
+   "categorie": "Satire / sketch TV",
+   "programme": "Jon Stewart",
+   "episode": "Blague sur le « chronic fatigue syndrome »",
+   "saison": "",
+   "diffuseur": "YouTube (extrait)",
+   "date": "2026",
+   "description": "Blague sur l'EM/SFC, pas sur le Covid long.",
+   "tonalite": "Moqueur / contesté",
+   "place": "Allusion",
+   "nomme": "Non (EM/SFC)",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Citation rapportée (2026, contexte couverture hantavirus) : « this virus can cause Chronic Fatigue Syndrome, mostly amongst the experts who have to repeatedly answer the same questions » — prononcée dans le contexte de The Weekly Show with Jon Stewart (podcast) : si podcast, hors périmètre selon règle A13, à trancher (voir Pistes) ; émission et date exactes à identifier",
+   "sources": [
+    "S014",
+    "S064"
+   ],
+   "url1": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "url2": "https://x.com/SockFoam/status/2054970527387918590",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL013",
+   "pays": "US",
+   "categorie": "Stand-up",
+   "programme": "Sarah Tollemache",
+   "episode": "Annoying Friend with Long COVID (spécial « B*tth*le Money », 2024)",
+   "saison": "",
+   "diffuseur": "YouTube (chaîne Sarah Tollemache Comedy)",
+   "date": "2024",
+   "description": "Se moque d'une amie malade ; symptômes minimisés.",
+   "tonalite": "Moqueur / contesté",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Bit du spécial « B*tth*le Money » (2024) ; clip officiel sur sa chaîne YouTube (page ouverte, S063) ; circulé autour du Long COVID Awareness Day 2025, backlash visible dans les commentaires ; réponse de Joe List (son mari) et Kerryn Feehan dans le podcast Mindful Metal Jacket #98 « This Isn’t Helping Anybody » — exclu du Catalogue (podcast, règle A13) ; à visionner pour la citation exacte",
+   "sources": [
+    "S014",
+    "S063"
+   ],
+   "url1": "https://www.youtube.com/watch?v=Av2D1ygHfio",
+   "url2": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL014",
+   "pays": "US",
+   "categorie": "Stand-up",
+   "programme": "Doug Ouimette",
+   "episode": "I Can't Stand Stand-Up Comedy",
+   "saison": "",
+   "diffuseur": "Prime Video / Plex",
+   "date": "2024-01-05",
+   "description": "Humour sur le parcours de soins de son épouse atteinte d'EM.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Non (EM/SFC)",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Date de sortie : 05/01/2024 (recherche web : IMDb tt30486215, Plex, Prime Video — pages non ouvertes) ; son épouse Christina est atteinte d’EM/SFC ; à visionner",
+   "sources": [
+    "S014"
+   ],
+   "url1": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL015",
+   "pays": "FR",
+   "categorie": "Humour web",
+   "programme": "La GOB",
+   "episode": "Bref, j'ai un covid long",
+   "saison": "",
+   "diffuseur": "PeerTube",
+   "date": "2023",
+   "description": "Parodie de la série Bref ; renvoie vers #ApresJ20.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Date exacte ; auteur ; tonalité (visionnage)",
+   "sources": [
+    "S015"
+   ],
+   "url1": "https://peertube.lagob.fr/videos/watch/8133e71e-1dc1-493a-9a38-c081e89c0726",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL016",
+   "pays": "UK",
+   "categorie": "Humour web",
+   "programme": "Alistair Green",
+   "episode": "Man who thinks he's had Covid",
+   "saison": "",
+   "diffuseur": "Twitter",
+   "date": "2020-10",
+   "description": "Parodie d'un homme persuadé, sans preuve, d'avoir un Covid long.",
+   "tonalite": "Moqueur / contesté",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S016"
+   ],
+   "url1": "https://www.thepoke.com/2020/10/22/man-thinks-hes-had-covid-sketch-funny-relatable/",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL017",
+   "pays": "CH",
+   "categorie": "Documentaire / magazine",
+   "programme": "SRF DOK",
+   "episode": "Long Covid und ME/CFS",
+   "saison": "",
+   "diffuseur": "SRF",
+   "date": "",
+   "description": "Portraits de malades de l'EM/SFC en Suisse. Hors des quatre pays demandés.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Date et titre exacts",
+   "sources": [
+    "S017"
+   ],
+   "url1": "https://www.srf.ch/sendungen/dok/long-covid-und-me-cfs-das-chronische-fatigue-syndrom-ein-albtraum-fuer-betroffene",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL018",
+   "pays": "CH",
+   "categorie": "Documentaire / magazine",
+   "programme": "36,9°",
+   "episode": "Covid-19 : maladie chronique ?",
+   "saison": "S14E11",
+   "diffuseur": "RTS Un",
+   "date": "2020-11-25",
+   "description": "Synthèse incluant le Covid long. Hors des quatre pays demandés, mais francophone.",
+   "tonalite": "Informatif",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S018"
+   ],
+   "url1": "https://thetvdb.com/series/337871-show/episodes/8073245",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL019",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Hirschhausen",
+   "episode": "Corona ohne Ende?",
+   "saison": "",
+   "diffuseur": "Das Erste (ARD)",
+   "date": "2021-12-06",
+   "description": "Premier film de la série centré sur le Covid long.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date résolue : 06/12/2021 (ARD Mediathek, page ouverte, 44 min) ; S020 retiré de cette entrée : la critique Prisma concerne le film 2023 « Was von Corona übrig bleibt » (CL026)",
+   "sources": [
+    "S019",
+    "S062"
+   ],
+   "url1": "https://www.prisma.de/news/tv/Hirschhausen-Corona-ohne-Ende-ARD-Doku-ueber-Long-Covid,33078901",
+   "url2": "https://www.ardmediathek.de/video/hirschhausen/hirschhausen-corona-ohne-ende/das-erste/Y3JpZDovL2Rhc2Vyc3RlLmRlL2hpcnNjaGhhdXNlbnMtY2hlY2stdXAvMjAyMS0xMi0wNl8yMC0xNS1NRVo",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL020",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Zervakis & Opdenhövel. Live",
+   "episode": "Folge 16",
+   "saison": "2022 E3",
+   "diffuseur": "ProSieben",
+   "date": "2022-02-23",
+   "description": "Consultation Covid long par téléphone avec trois médecins.",
+   "tonalite": "Informatif",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S021"
+   ],
+   "url1": "https://www.thetvdb.com/series/zervakis-opdenhoevel-live/episodes/11169264",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL021",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Y-Kollektiv",
+   "episode": "ME/CFS: Ich habe eine Erschöpfung, die sich keiner vorstellen kann",
+   "saison": "2022 E10",
+   "diffuseur": "funk / ARD",
+   "date": "2022-03-10",
+   "description": "Portrait de Ronja (EM/SFC) ; lien explicite avec le Covid long.",
+   "tonalite": "Informatif",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S022",
+    "S023"
+   ],
+   "url1": "https://www.zdf.de/funk/ykollektiv-1059/funk-mecfs-ich-habe-eine-erschoepfung-die-sich-keiner-vorstellen-kann---y-kollektiv-102.html",
+   "url2": "https://thetvdb.com/series/y-kollektiv/episodes/10731607",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL022",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Exakt - Die Story",
+   "episode": "Long Covid - Die erschöpfte Gesellschaft",
+   "saison": "2022 E13",
+   "diffuseur": "MDR",
+   "date": "2022-05-18",
+   "description": "Suit une élève malade pendant un an.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S024"
+   ],
+   "url1": "https://thetvdb.com/series/307863-show/episodes/9175500",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL023",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Hirschhausen",
+   "episode": "Hirschhausen und Long Covid - Die Pandemie der Unbehandelten",
+   "saison": "",
+   "diffuseur": "Das Erste (ARD)",
+   "date": "2022-10-17",
+   "description": "Malades sans prise en charge ; film critiqué pour sa séquence sur l'épuration sanguine.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Diffusion d'abord prévue le 19/09",
+   "sources": [
+    "S025",
+    "S026"
+   ],
+   "url1": "https://utopia.de/hirschhausen-long-covid-pandemie-der-unbehandelten-392341/",
+   "url2": "https://www.doccheck.com/de/detail/articles/40565-long-covid-hirschhausen-und-die-blutwaschanlage",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL024",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "WissenschaftsDoku",
+   "episode": "Rätsel Long COVID - Der lange Weg zur Heilung",
+   "saison": "2022 E19",
+   "diffuseur": "3sat",
+   "date": "2022-11-10",
+   "description": "Documentaire scientifique, 45 min.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S027"
+   ],
+   "url1": "https://thetvdb.com/series/279946-show/episodes/9448632",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL025",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "ARTE Re:",
+   "episode": "Long Covid und kein Ende - Die unheimliche Krankheit",
+   "saison": "Folge 1030",
+   "diffuseur": "Arte",
+   "date": "2023-02-15",
+   "description": "Jakob, 13 ans, et d'autres malades ; frais de rééducation à la charge des familles.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Numérotation : 1030 (Fernsehserien) ou 1023 (Wikipédia) ; même film que CL033 (version FR « ARTE Regards ») — confirmé par recherche web",
+   "sources": [
+    "S028",
+    "S029"
+   ],
+   "url1": "https://www.fernsehserien.de/arte-re/folgen/1030-long-covid-und-kein-ende-die-unheimliche-krankheit-1616476",
+   "url2": "https://de.wikipedia.org/wiki/Arte_Re:/Episodenliste",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL026",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Hirschhausen",
+   "episode": "Was von Corona übrig bleibt",
+   "saison": "",
+   "diffuseur": "Das Erste (ARD)",
+   "date": "2023-06-12",
+   "description": "Bilan de la pandémie, dont l'absence de traitement du Covid long.",
+   "tonalite": "Informatif",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S030",
+    "S020"
+   ],
+   "url1": "https://www.ihre-vorsorge.de/gesundheit/nachrichten/corona-ist-fuer-hunderttausende-nicht-vorbei",
+   "url2": "https://www.prisma.de/news/tv/Hirschhausen-was-von-Corona-uebrig-bleibt-TV-Kritik-zur-ARD-Sendung,44669599",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL027",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "ARTE Re:",
+   "episode": "Long-Covid - Heilung auf Zypern",
+   "saison": "Folge 1309",
+   "diffuseur": "Arte",
+   "date": "2024-06-11",
+   "description": "Offre de soins non éprouvés à Chypre (épuration sanguine, oxygénothérapie).",
+   "tonalite": "À déterminer",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Le film est-il critique envers ces traitements ?",
+   "sources": [
+    "S031",
+    "S029"
+   ],
+   "url1": "https://www.zdf.de/video/dokus/collection-index-page-artede-collection-artede-rc-013956-15162/page-video-artede-re-long-covid---heilung-auf-zypern-100",
+   "url2": "https://de.wikipedia.org/wiki/Arte_Re:/Episodenliste",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL028",
+   "pays": "DE",
+   "categorie": "Documentaire / magazine",
+   "programme": "Hirschhausen",
+   "episode": "Hirschhausen und der lange Schatten von Corona",
+   "saison": "",
+   "diffuseur": "Das Erste (ARD)",
+   "date": "2024-11-18",
+   "description": "Dommages durables de la pandémie, dont le Covid long.",
+   "tonalite": "Informatif",
+   "place": "Secondaire",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S032",
+    "S033"
+   ],
+   "url1": "https://www.presseportal.de/pm/7899/5909358",
+   "url2": "https://www.prisma.de/tv-programm/Hirschhausen-und-der-lange-Schatten-von-Corona,49887729",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL029",
+   "pays": "FR",
+   "categorie": "Documentaire / magazine",
+   "programme": "Arte",
+   "episode": "Covid-19 : les effets à long terme",
+   "saison": "",
+   "diffuseur": "Arte",
+   "date": "2020-07-13",
+   "description": "Séquelles observées six mois après le début de la pandémie.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "À vérifier",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Le terme « Covid long » est-il employé ?",
+   "sources": [
+    "S034"
+   ],
+   "url1": "https://apresj20revuedepresse.com/2020/09/emission-13-juillet-2020-arte-covid-19-les-effets-a-long-terme.html",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL030",
+   "pays": "FR",
+   "categorie": "Documentaire / magazine",
+   "programme": "Arte",
+   "episode": "Autriche : soigner la Covid longue",
+   "saison": "",
+   "diffuseur": "Arte",
+   "date": "2021-02-22",
+   "description": "Traitements proposés en Autriche.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "",
+   "sources": [
+    "S035"
+   ],
+   "url1": "https://apresj20revuedepresse.com/2021/03/fr-emission-22-fevrier-2021-arte-autriche-soigner-la-covid-longue-regarder-le-documentaire-complet.html",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL031",
+   "pays": "FR",
+   "categorie": "Hors écran",
+   "programme": "Grand bien vous fasse !",
+   "episode": "Comment sortir d'un Covid long ?",
+   "saison": "",
+   "diffuseur": "France Inter (radio)",
+   "date": "2022-02-21",
+   "description": "Émission de radio, hors périmètre TV strict.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Lien Radio France ; recatégorisé « Hors écran » (radio) le 2026-12-23 pour cohérence avec CL042/CL043",
+   "sources": [
+    "S036"
+   ],
+   "url1": "https://programmes-radio.com/fr/grille-ecouter-franceinter-franceinter/2022-02-21",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL032",
+   "pays": "FR",
+   "categorie": "Documentaire / magazine",
+   "programme": "Envoyé spécial",
+   "episode": "Enquête sur mon Covid long",
+   "saison": "2022 E18",
+   "diffuseur": "France 2",
+   "date": "2022-10-13",
+   "description": "Anaïs Bard, journaliste et malade, enquête sur sa propre maladie.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S037",
+    "S038"
+   ],
+   "url1": "https://thetvdb.com/series/80601-show/episodes/9385816",
+   "url2": "https://www.sante.fr/covid-long-une-maladie-mysterieuse-0",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL033",
+   "pays": "FR",
+   "categorie": "Documentaire / magazine",
+   "programme": "ARTE Regards",
+   "episode": "Covid long, l'inquiétante maladie",
+   "saison": "",
+   "diffuseur": "Arte",
+   "date": "2023-02-14",
+   "description": "32 min ; malades en Allemagne.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Même film que CL025 (version DE « ARTE Re: », Folge 1030) — confirmé par recherche web (ApresJ20, fernsehserien.de, tv.spiegel.de) ; diffusion FR : 14 ou 15/02/2023 selon les sources",
+   "sources": [
+    "S039",
+    "S040"
+   ],
+   "url1": "https://www.replay.fr/arte-regards-covid-long-l-inquietante-maladie-5868182",
+   "url2": "https://apresj20revuedepresse.com/2023/02/fr-emission-15-fevrier-2023-arte-arte-regards-covid-long-l-inquietante-maladie-regarder-le-documentaire-complet-arte.html",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL034",
+   "pays": "FR",
+   "categorie": "Documentaire / magazine",
+   "programme": "Le Mag de la santé",
+   "episode": "Semaine consacrée au Covid long",
+   "saison": "",
+   "diffuseur": "France 5",
+   "date": "2024-01",
+   "description": "Séquences quotidiennes avec le Dr Jérôme Larché et des malades.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Dates et titres des séquences",
+   "sources": [
+    "S041"
+   ],
+   "url1": "https://x.com/apresj20/status/1744026019277742232",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL035",
+   "pays": "UK",
+   "categorie": "Documentaire / magazine",
+   "programme": "Dispatches",
+   "episode": "The Truth About Long Covid",
+   "saison": "2021 E4",
+   "diffuseur": "Channel 4",
+   "date": "2021-03-15",
+   "description": "Reportage dans une clinique Covid long de Bradford.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S042",
+    "S043"
+   ],
+   "url1": "https://thetvdb.com/series/dispatches/episodes/8285235",
+   "url2": "https://www.bradfordhospitals.nhs.uk/?p=25102",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL036",
+   "pays": "UK",
+   "categorie": "Documentaire / magazine",
+   "programme": "Panorama",
+   "episode": "Long Covid: Will I Ever Get Better?",
+   "saison": "2021 E24",
+   "diffuseur": "BBC One",
+   "date": "2021-07-12",
+   "description": "Enquête de Lucy Adams, journaliste elle-même malade.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S044",
+    "S045"
+   ],
+   "url1": "https://bbc.in/3eczYGy",
+   "url2": "https://www.meresearch.org.uk/bbc-panorama-long-covid-will-i-ever-get-better/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL037",
+   "pays": "US",
+   "categorie": "Documentaire / magazine",
+   "programme": "Family Health Matters",
+   "episode": "COVID-19 Long Haulers",
+   "saison": "S22E02",
+   "diffuseur": "PBS (WGVU)",
+   "date": "2022-03-27",
+   "description": "Débat d'experts locaux, 30 min.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date et station résolues : 27/03/2022, émission présentée par WGVU (page PBS ouverte)",
+   "sources": [
+    "S046"
+   ],
+   "url1": "https://www.pbs.org/video/covid-19-long-haulers-fjbco4",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL038",
+   "pays": "US",
+   "categorie": "Documentaire / magazine",
+   "programme": "One Detroit",
+   "episode": "The Covid Long-haulers",
+   "saison": "S05E30",
+   "diffuseur": "Detroit PBS",
+   "date": "2021-10-14",
+   "description": "Segment local d'environ 10 min ; rediffusé en S05E48.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date résolue : 14/10/2021 (page PBS ouverte ; la page Detroit PBS indiquait le 13/10/2021)",
+   "sources": [
+    "S047",
+    "S048"
+   ],
+   "url1": "https://www.pbs.org/video/covid-long-haulers-epzefr",
+   "url2": "https://detroitpbs.org/news-media/one-detroit/the-covid-long-haulers",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL039",
+   "pays": "US",
+   "categorie": "Documentaire / magazine",
+   "programme": "One Detroit",
+   "episode": "COVID Long-Haulers: People Still Suffering from the Virus",
+   "saison": "S05E54",
+   "diffuseur": "Detroit PBS",
+   "date": "2022-02-04",
+   "description": "Segment d'environ 10 min sur la recherche et les patients.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Segment distinct de CL038 confirmé (pages PBS ouvertes) : S05E54 du 04/02/2022 (experts Henry Ford, U. Michigan, Detroit Medical Center) — pas un doublon",
+   "sources": [
+    "S049"
+   ],
+   "url1": "https://www.pbs.org/video/covid-long-haulers-people-still-suffering-virus-ml9hhw",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL040",
+   "pays": "US",
+   "categorie": "Documentaire / magazine",
+   "programme": "Post-Acute COVID-19 Syndrome (PACS)",
+   "episode": "",
+   "saison": "",
+   "diffuseur": "PBS",
+   "date": "2022-02-01",
+   "description": "Émission de 27 min sur les « long-haulers ».",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Nom de l'émission et de la station",
+   "sources": [
+    "S050"
+   ],
+   "url1": "https://www.pbs.org/video/post-acute-covid-19-syndrome-pacs-2UlFp0",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL041",
+   "pays": "US",
+   "categorie": "Documentaire / magazine",
+   "programme": "Rhode Island PBS Weekly",
+   "episode": "Long Haulers",
+   "saison": "S06E10",
+   "diffuseur": "Rhode Island PBS",
+   "date": "2025-03-06",
+   "description": "Portraits de deux femmes de Providence.",
+   "tonalite": "Informatif",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Date résolue : 06/03/2025 (page PBS ouverte)",
+   "sources": [
+    "S051"
+   ],
+   "url1": "https://www.pbs.org/video/long-haulers-nddf2g",
+   "url2": "",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL042",
+   "pays": "CH",
+   "categorie": "Hors écran",
+   "programme": "Lisa Christ",
+   "episode": "Salzburger Stier 2025 ; spectacle « Ideal »",
+   "saison": "",
+   "diffuseur": "Scène",
+   "date": "2025",
+   "description": "Humoriste ayant eu un Covid long. Le thème est-il traité sur scène ?",
+   "tonalite": "À déterminer",
+   "place": "À déterminer",
+   "nomme": "À vérifier",
+   "preuve": "Source unique ou indirecte",
+   "a_verifier": "Contenu du spectacle",
+   "sources": [
+    "S052",
+    "S053"
+   ],
+   "url1": "https://www.bzbasel.ch/thema/kabarett",
+   "url2": "https://www.blick.ch/people-tv/schweiz/lisa-christ-neues-programm-ideal-hinterfragt-die-gesellschaft/bq0gn50",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL043",
+   "pays": "DE",
+   "categorie": "Hors écran",
+   "programme": "Christine Prayon",
+   "episode": "Abwesenheitsnotiz - Long Covid, Short Story (livre)",
+   "saison": "",
+   "diffuseur": "Westend Verlag",
+   "date": "2024",
+   "description": "Autobiographie satirique d'une ex-humoriste de la heute-show, qui attribue sa maladie à la vaccination.",
+   "tonalite": "Satirique",
+   "place": "Central",
+   "nomme": "Oui",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S054",
+    "S055"
+   ],
+   "url1": "https://westendverlag.de/comment/detail/018e8070ce2772cc907de128321617c4",
+   "url2": "https://de.wikipedia.org/wiki/Christine_Prayon",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL044",
+   "pays": "US",
+   "categorie": "Contexte",
+   "programme": "The Golden Girls",
+   "episode": "Sick and Tired (1 et 2)",
+   "saison": "S05E01-02",
+   "diffuseur": "NBC",
+   "date": "1989-09-23",
+   "description": "Dorothy, non crue par ses médecins, est diagnostiquée EM/SFC. Précédent historique.",
+   "tonalite": "Empathique",
+   "place": "Central",
+   "nomme": "Non (EM/SFC)",
+   "preuve": "Confirmé par source",
+   "a_verifier": "",
+   "sources": [
+    "S056",
+    "S057"
+   ],
+   "url1": "https://en.wikipedia.org/wiki/The_Golden_Girls_season_5",
+   "url2": "https://www.me-pedia.org/wiki/The_Golden_Girls",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "CL045",
+   "pays": "US",
+   "categorie": "Contexte",
+   "programme": "The Pitt",
+   "episode": "Saison 1",
+   "saison": "S01",
+   "diffuseur": "HBO Max",
+   "date": "2025",
+   "description": "Exemple d'absence : aucun patient ni soignant n'évoque le Covid long, selon Bioethics Today.",
+   "tonalite": "Sans objet",
+   "place": "Absent",
+   "nomme": "Non",
+   "preuve": "Confirmé par source",
+   "a_verifier": "Vérifier les saisons suivantes",
+   "sources": [
+    "S058",
+    "S059"
+   ],
+   "url1": "https://bioethicstoday.org/blog/bioethicstv-the-pitt-erases-the-pandemics-past-and-present/",
+   "url2": "https://thesicktimes.org/2026/12/18/long-covid-is-everywhere-why-isnt-it-on-tv/",
+   "trouve_par": "Claude",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S001",
+   "editeur": "Wunschliste",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.wunschliste.de/episode/1919396/in-aller-freundschaft-niemand-schaffts-allein",
+   "entrees": "CL001",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S002",
+   "editeur": "Fernsehserien.de",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.fernsehserien.de/der-bergdoktor/episodenguide/staffel-19/8637",
+   "entrees": "CL002",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S003",
+   "editeur": "IMDb",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.imdb.com/title/tt39229335/",
+   "entrees": "CL002",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S004",
+   "editeur": "TV/Series (OpenEdition)",
+   "type": "Blog / étude",
+   "langue": "EN",
+   "url": "https://journals.openedition.org/tvseries/9079",
+   "entrees": "CL003",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S005",
+   "editeur": "HuffPost",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://www.huffpost.com/entry/tv-shows-world-without-covid-greys-anatomy_n_61d86d8fe4b0d637aea1419e",
+   "entrees": "CL003",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S006",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "Multi",
+   "url": "https://thetvdb.com/series/chicago-med/episodes/8985700",
+   "entrees": "CL004",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S007",
+   "editeur": "What to Watch",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://www.whattowatch.com/news/the-good-doctor-season-6-episode-18-recap-shaun-faces-his-fears-about-fatherhood",
+   "entrees": "CL005",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S008",
+   "editeur": "You Make Me More",
+   "type": "Blog / étude",
+   "langue": "EN",
+   "url": "https://youmakememore.net/season-6-recap-6x18-a-blip/",
+   "entrees": "CL005",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S009",
+   "editeur": "The Review Geek",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://www.thereviewgeek.com/curbyourenthusiasm-s12e8review/",
+   "entrees": "CL006",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S010",
+   "editeur": "The Hollywood Reporter",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://www.hollywoodreporter.com/tv/tv-features/curb-your-enthusiasm-conan-obrien-clearance-hollywood-story-1235862092/",
+   "entrees": "CL006",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S011",
+   "editeur": "Rick and Morty Wiki",
+   "type": "Wiki / fan",
+   "langue": "EN",
+   "url": "https://rickandmorty.fandom.com/wiki/Jer_Bud",
+   "entrees": "CL007",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S012",
+   "editeur": "GMX",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.gmx.net/magazine/unterhaltung/tv-shows/tee-gut-boehmermann-thematisiert-long-covid-ignoranz-40071938",
+   "entrees": "CL008",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S013",
+   "editeur": "Science for ME",
+   "type": "Association / patients",
+   "langue": "EN",
+   "url": "https://s4me.info/threads/german-late-night-comedian-jan-b%C3%B6hmermann-covered-me-cfs-and-long-covid.40007/",
+   "entrees": "CL008",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S014",
+   "editeur": "The Sick Times",
+   "type": "Presse spécialisée / opinion",
+   "langue": "EN",
+   "url": "https://thesicktimes.org/2026/11/30/some-comedians-are-making-long-covid-a-punchline-we-can-fight-back-one-joke-at-a-time/",
+   "entrees": "CL009, CL010, CL011, CL012, CL013, CL014",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S015",
+   "editeur": "La GOB (PeerTube)",
+   "type": "Diffuseur / officiel",
+   "langue": "FR",
+   "url": "https://peertube.lagob.fr/videos/watch/8133e71e-1dc1-493a-9a38-c081e89c0726",
+   "entrees": "CL015",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S016",
+   "editeur": "The Poke",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://www.thepoke.com/2020/10/22/man-thinks-hes-had-covid-sketch-funny-relatable/",
+   "entrees": "CL016",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S017",
+   "editeur": "SRF",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://www.srf.ch/sendungen/dok/long-covid-und-me-cfs-das-chronische-fatigue-syndrom-ein-albtraum-fuer-betroffene",
+   "entrees": "CL017",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S018",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "FR",
+   "url": "https://thetvdb.com/series/337871-show/episodes/8073245",
+   "entrees": "CL018",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S019",
+   "editeur": "Prisma",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.prisma.de/news/tv/Hirschhausen-Corona-ohne-Ende-ARD-Doku-ueber-Long-Covid,33078901",
+   "entrees": "CL019",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S020",
+   "editeur": "Prisma",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.prisma.de/news/tv/Hirschhausen-was-von-Corona-uebrig-bleibt-TV-Kritik-zur-ARD-Sendung,44669599",
+   "entrees": "CL026",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S021",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.thetvdb.com/series/zervakis-opdenhoevel-live/episodes/11169264",
+   "entrees": "CL020",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S022",
+   "editeur": "ZDF / funk",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://www.zdf.de/funk/ykollektiv-1059/funk-mecfs-ich-habe-eine-erschoepfung-die-sich-keiner-vorstellen-kann---y-kollektiv-102.html",
+   "entrees": "CL021",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S023",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://thetvdb.com/series/y-kollektiv/episodes/10731607",
+   "entrees": "CL021",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S024",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://thetvdb.com/series/307863-show/episodes/9175500",
+   "entrees": "CL022",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S025",
+   "editeur": "Utopia",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://utopia.de/hirschhausen-long-covid-pandemie-der-unbehandelten-392341/",
+   "entrees": "CL023",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S026",
+   "editeur": "DocCheck",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.doccheck.com/de/detail/articles/40565-long-covid-hirschhausen-und-die-blutwaschanlage",
+   "entrees": "CL023",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S027",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://thetvdb.com/series/279946-show/episodes/9448632",
+   "entrees": "CL024",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S028",
+   "editeur": "Fernsehserien.de",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.fernsehserien.de/arte-re/folgen/1030-long-covid-und-kein-ende-die-unheimliche-krankheit-1616476",
+   "entrees": "CL025",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S029",
+   "editeur": "Wikipédia (DE)",
+   "type": "Wiki / fan",
+   "langue": "DE",
+   "url": "https://de.wikipedia.org/wiki/Arte_Re:/Episodenliste",
+   "entrees": "CL025, CL027",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S030",
+   "editeur": "Ihre Vorsorge",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.ihre-vorsorge.de/gesundheit/nachrichten/corona-ist-fuer-hunderttausende-nicht-vorbei",
+   "entrees": "CL026",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S031",
+   "editeur": "ZDF / Arte",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://www.zdf.de/video/dokus/collection-index-page-artede-collection-artede-rc-013956-15162/page-video-artede-re-long-covid---heilung-auf-zypern-100",
+   "entrees": "CL027",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S032",
+   "editeur": "WDR (Presseportal)",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://www.presseportal.de/pm/7899/5909358",
+   "entrees": "CL028",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S033",
+   "editeur": "Prisma",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.prisma.de/tv-programm/Hirschhausen-und-der-lange-Schatten-von-Corona,49887729",
+   "entrees": "CL028",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S034",
+   "editeur": "Revue de presse ApresJ20",
+   "type": "Association / patients",
+   "langue": "FR",
+   "url": "https://apresj20revuedepresse.com/2020/09/emission-13-juillet-2020-arte-covid-19-les-effets-a-long-terme.html",
+   "entrees": "CL029",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S035",
+   "editeur": "Revue de presse ApresJ20",
+   "type": "Association / patients",
+   "langue": "FR",
+   "url": "https://apresj20revuedepresse.com/2021/03/fr-emission-22-fevrier-2021-arte-autriche-soigner-la-covid-longue-regarder-le-documentaire-complet.html",
+   "entrees": "CL030",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S036",
+   "editeur": "Programmes Radio",
+   "type": "Base de données TV",
+   "langue": "FR",
+   "url": "https://programmes-radio.com/fr/grille-ecouter-franceinter-franceinter/2022-02-21",
+   "entrees": "CL031",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S037",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "FR",
+   "url": "https://thetvdb.com/series/80601-show/episodes/9385816",
+   "entrees": "CL032",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S038",
+   "editeur": "Santé.fr",
+   "type": "Diffuseur / officiel",
+   "langue": "FR",
+   "url": "https://www.sante.fr/covid-long-une-maladie-mysterieuse-0",
+   "entrees": "CL032",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S039",
+   "editeur": "Replay.fr",
+   "type": "Base de données TV",
+   "langue": "FR",
+   "url": "https://www.replay.fr/arte-regards-covid-long-l-inquietante-maladie-5868182",
+   "entrees": "CL033",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S040",
+   "editeur": "Revue de presse ApresJ20",
+   "type": "Association / patients",
+   "langue": "FR",
+   "url": "https://apresj20revuedepresse.com/2023/02/fr-emission-15-fevrier-2023-arte-arte-regards-covid-long-l-inquietante-maladie-regarder-le-documentaire-complet-arte.html",
+   "entrees": "CL033",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S041",
+   "editeur": "#ApresJ20 (X)",
+   "type": "Association / patients",
+   "langue": "FR",
+   "url": "https://x.com/apresj20/status/1744026019277742232",
+   "entrees": "CL034",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S042",
+   "editeur": "TheTVDB",
+   "type": "Base de données TV",
+   "langue": "EN",
+   "url": "https://thetvdb.com/series/dispatches/episodes/8285235",
+   "entrees": "CL035",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S043",
+   "editeur": "Bradford Hospitals NHS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.bradfordhospitals.nhs.uk/?p=25102",
+   "entrees": "CL035",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S044",
+   "editeur": "BBC",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://bbc.in/3eczYGy",
+   "entrees": "CL036",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S045",
+   "editeur": "ME Research UK",
+   "type": "Association / patients",
+   "langue": "EN",
+   "url": "https://www.meresearch.org.uk/bbc-panorama-long-covid-will-i-ever-get-better/",
+   "entrees": "CL036",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S046",
+   "editeur": "PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.pbs.org/video/covid-19-long-haulers-fjbco4",
+   "entrees": "CL037",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S047",
+   "editeur": "PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.pbs.org/video/covid-long-haulers-epzefr",
+   "entrees": "CL038",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S048",
+   "editeur": "Detroit PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://detroitpbs.org/news-media/one-detroit/the-covid-long-haulers",
+   "entrees": "CL038",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S049",
+   "editeur": "PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.pbs.org/video/covid-long-haulers-people-still-suffering-virus-ml9hhw",
+   "entrees": "CL039",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S050",
+   "editeur": "PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.pbs.org/video/post-acute-covid-19-syndrome-pacs-2UlFp0",
+   "entrees": "CL040",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S051",
+   "editeur": "PBS",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.pbs.org/video/long-haulers-nddf2g",
+   "entrees": "CL041",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S052",
+   "editeur": "bz Basel",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.bzbasel.ch/thema/kabarett",
+   "entrees": "CL042",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S053",
+   "editeur": "Blick",
+   "type": "Presse",
+   "langue": "DE",
+   "url": "https://www.blick.ch/people-tv/schweiz/lisa-christ-neues-programm-ideal-hinterfragt-die-gesellschaft/bq0gn50",
+   "entrees": "CL042",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S054",
+   "editeur": "Westend Verlag",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://westendverlag.de/comment/detail/018e8070ce2772cc907de128321617c4",
+   "entrees": "CL043",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S055",
+   "editeur": "Wikipédia (DE)",
+   "type": "Wiki / fan",
+   "langue": "DE",
+   "url": "https://de.wikipedia.org/wiki/Christine_Prayon",
+   "entrees": "CL043",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S056",
+   "editeur": "Wikipédia (EN)",
+   "type": "Wiki / fan",
+   "langue": "EN",
+   "url": "https://en.wikipedia.org/wiki/The_Golden_Girls_season_5",
+   "entrees": "CL044",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S057",
+   "editeur": "MEpedia",
+   "type": "Association / patients",
+   "langue": "EN",
+   "url": "https://www.me-pedia.org/wiki/The_Golden_Girls",
+   "entrees": "CL044",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S058",
+   "editeur": "Bioethics Today",
+   "type": "Presse",
+   "langue": "EN",
+   "url": "https://bioethicstoday.org/blog/bioethicstv-the-pitt-erases-the-pandemics-past-and-present/",
+   "entrees": "CL045",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S059",
+   "editeur": "The Sick Times",
+   "type": "Presse spécialisée / opinion",
+   "langue": "EN",
+   "url": "https://thesicktimes.org/2026/12/18/long-covid-is-everywhere-why-isnt-it-on-tv/",
+   "entrees": "CL045",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S060",
+   "editeur": "Moviepilot",
+   "type": "Base de données TV",
+   "langue": "DE",
+   "url": "https://www.moviepilot.de/serie/in-aller-freundschaft/episodenguide",
+   "entrees": "CL001",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S061",
+   "editeur": "Vulture",
+   "type": "Presse (via recherche — page non ouverte, accès bloqué)",
+   "langue": "EN",
+   "url": "https://www.vulture.com/article/saturday-night-live-recap-snl-season-52-episode-5-druski.html",
+   "entrees": "CL011",
+   "consulte_le": ""
+  },
+  {
+   "id": "S062",
+   "editeur": "ARD Mediathek",
+   "type": "Diffuseur / officiel",
+   "langue": "DE",
+   "url": "https://www.ardmediathek.de/video/hirschhausen/hirschhausen-corona-ohne-ende/das-erste/Y3JpZDovL2Rhc2Vyc3RlLmRlL2hpcnNjaGhhdXNlbnMtY2hlY2stdXAvMjAyMS0xMi0wNl8yMC0xNS1NRVo",
+   "entrees": "CL019",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S063",
+   "editeur": "Sarah Tollemache Comedy (YouTube)",
+   "type": "Diffuseur / officiel",
+   "langue": "EN",
+   "url": "https://www.youtube.com/watch?v=Av2D1ygHfio",
+   "entrees": "CL013",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "id": "S064",
+   "editeur": "X (@SockFoam)",
+   "type": "Réseau social (via recherche — page non ouverte)",
+   "langue": "EN",
+   "url": "https://x.com/SockFoam/status/2054970527387918590",
+   "entrees": "CL012",
+   "consulte_le": ""
+  }
+ ],
+ "pistes": [
+  {
+   "priorite": "Haute",
+   "pays": "FR",
+   "cible": "Fiction et comédie",
+   "question": "Répliques et intrigues Covid long, tous diffuseurs",
+   "ou": "Sous-titres ou transcriptions, forums de fans, appel aux adhérents #ApresJ20",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — aucun résultat (recherches du 2026-12-23)"
+  },
+  {
+   "priorite": "Haute",
+   "pays": "US",
+   "cible": "Family Guy",
+   "question": "Mention de « Long COVID » signalée par Jon Douglas sur X (capture fournie par Tom, compte @atranscendedman)",
+   "ou": "Transcriptions des saisons 20 à 24",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — non confirmé (aucune mention « long COVID » nommée dans les transcriptions trouvées)"
+  },
+  {
+   "priorite": "Haute",
+   "pays": "US",
+   "cible": "Saturday Night Live, automne 2026",
+   "question": "Identifier épisode, date et sketch",
+   "ou": "Chaîne YouTube SNL ; lien dans l'article The Sick Times du 30/11/2026",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — S52E05 du 08/11/2026, segment Weekend Update identifié (via Vulture, page non ouverte) ; reste à visionner"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "UK",
+   "cible": "Soaps et séries médicales",
+   "question": "Doctors, Casualty, Holby City, EastEnders, Emmerdale",
+   "ou": "Synopsis BBC / ITV, Digital Spy, forums de malades",
+   "pris_en_charge": "",
+   "statut": "À faire"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "DE",
+   "cible": "Satire",
+   "question": "heute-show, extra 3, Die Anstalt, Nuhr im Ersten",
+   "ou": "Médiathèques, fernsehserien.de, humorfan.de",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Partiel — titre CL008 confirmé ; rien de nouveau 2025-2026"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "DE",
+   "cible": "Die jungen Ärzte, Die Notärztin, Doktor Ballouz",
+   "question": "Patients Covid long ou EM/SFC",
+   "ou": "fernsehserien.de, wunschliste.de",
+   "pris_en_charge": "",
+   "statut": "À faire"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "US",
+   "cible": "Stand-up",
+   "question": "« Countless stand-up specials » selon Jon Douglas ; deux seulement sont documentés",
+   "ou": "Scraps from the Loft (transcriptions), YouTube",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — rien de nouveau au-delà de CL013/CL014"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "US",
+   "cible": "Autres séries",
+   "question": "Brilliant Minds, Doc, Watson, St. Denis Medical, Abbott Elementary, South Park, The Conners",
+   "ou": "Non recherchées à ce jour",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — aucun résultat probant"
+  },
+  {
+   "priorite": "Basse",
+   "pays": "FR",
+   "cible": "Magazines",
+   "question": "Enquête de santé, Zone interdite, Sept à huit, JT",
+   "ou": "INA, sites des chaînes, revue de presse ApresJ20",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — aucun reportage TV 2025-2026 trouvé"
+  },
+  {
+   "priorite": "Basse",
+   "pays": "Tous",
+   "cible": "Doublons Arte",
+   "question": "Confirmer que ARTE Regards et ARTE Re: (février 2023) sont le même film",
+   "ou": "Génériques, durée (32 min chacun)",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "Fait — confirmé : CL025 et CL033 sont le même film (deux versions linguistiques) ; remarques ajoutées"
+  },
+  {
+   "priorite": "Moyenne",
+   "pays": "UK",
+   "cible": "BBC World Service – The Documentary",
+   "question": "« The long haul of long Covid » (avec Dr Koroshetz et Dr Lancelot Pinto) : radio ou TV ? date de diffusion ?",
+   "ou": "wspartners.bbc.com/episode/w3ct56hd (page illisible), BBC iPlayer, presse TV UK",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "À faire"
+  },
+  {
+   "priorite": "Basse",
+   "pays": "US",
+   "cible": "Jon Stewart",
+   "question": "Trancher le périmètre : la blague « chronic fatigue syndrome » de Jon Stewart (2026) vient-elle du podcast The Weekly Show (exclu, règle A13) ou d’une émission TV ?",
+   "ou": "Transcriptions The Weekly Show (Tapesearch, HappyScribe), clips YouTube, post X @SockFoam",
+   "pris_en_charge": "Mistral Vibe",
+   "statut": "À faire"
+  }
+ ],
+ "recherches": [
+  {
+   "pays": "US",
+   "domaine": "Fiction, séries médicales",
+   "requetes": "long COVID + Grey's Anatomy, Chicago Med, The Pitt, New Amsterdam, Station 19, Law & Order",
+   "langue": "EN",
+   "resultat": "3 intrigues trouvées",
+   "remarque": "New Amsterdam, Station 19 et Law & Order : rien trouvé",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Comédie",
+   "requetes": "long COVID + Curb Your Enthusiasm, Rick and Morty, Family Guy",
+   "langue": "EN",
+   "resultat": "2 trouvées sur 3",
+   "remarque": "Family Guy non confirmé",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "UK",
+   "domaine": "Fiction, soaps",
+   "requetes": "long Covid + Casualty, Holby, Doctors, EastEnders, Coronation Street, Emmerdale, Call the Midwife",
+   "langue": "EN",
+   "resultat": "Aucun résultat",
+   "remarque": "Covid traité dans Casualty et Breathtaking, sans intrigue Covid long repérée",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "UK",
+   "domaine": "Documentaires",
+   "requetes": "Panorama, Dispatches",
+   "langue": "EN",
+   "resultat": "2 trouvés",
+   "remarque": "",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "FR",
+   "domaine": "Feuilletons",
+   "requetes": "\"Covid long\" + Un si grand soleil, Plus belle la vie, Demain nous appartient, Ici tout commence, Hippocrate, Nouveau jour, Interventions",
+   "langue": "FR",
+   "resultat": "Aucun résultat",
+   "remarque": "L'épidémie de Demain nous appartient (2025) est un virus fictif, pas un Covid long",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "FR",
+   "domaine": "Séries et comédies",
+   "requetes": "\"Covid long\" + HPI, Dix pour cent, La Flamme, Astrid et Raphaëlle, Scènes de ménages, En famille, Groland, Parlement, LOL",
+   "langue": "FR",
+   "resultat": "Aucun résultat",
+   "remarque": "Très peu de transcriptions françaises en ligne : preuve faible",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "FR",
+   "domaine": "Humoristes",
+   "requetes": "\"Covid long\" + Meurice, Aram, Waly Dia, Pastureau, Ferroni",
+   "langue": "FR",
+   "resultat": "Aucun résultat",
+   "remarque": "Une émission de France Inter non humoristique repérée (21/02/2022)",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE",
+   "domaine": "Fiction",
+   "requetes": "\"Long Covid\" / \"Post-Covid\" + In aller Freundschaft, Die jungen Ärzte, Bergdoktor, Bettys Diagnose, SOKO, Sturm der Liebe, GZSZ, Rote Rosen, Charité",
+   "langue": "DE",
+   "resultat": "2 intrigues trouvées",
+   "remarque": "Rien pour les autres",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE",
+   "domaine": "Policiers",
+   "requetes": "\"Long Covid\" + Tatort, Polizeiruf",
+   "langue": "DE",
+   "resultat": "Aucun résultat",
+   "remarque": "",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE",
+   "domaine": "Comédies",
+   "requetes": "\"Long Covid\" + Die Discounter, Stromberg, jerks, Pastewka, Doppelhaushälfte, Merz gegen Merz",
+   "langue": "DE",
+   "resultat": "Aucun résultat",
+   "remarque": "",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE",
+   "domaine": "Satire",
+   "requetes": "\"Long Covid\" + heute-show, Die Anstalt, extra 3, ZDF Magazin Royale, Nuhr, Kebekus",
+   "langue": "DE",
+   "resultat": "1 émission entière",
+   "remarque": "Rien de confirmé pour les autres",
+   "agent": "Claude",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "SNL automne 2026",
+   "requetes": "SNL long COVID sketch 2026 season 52 ; recap Vulture S52E05 (Druski)",
+   "langue": "EN",
+   "resultat": "Épisode identifié : S52E05 du 08/11/2026, citation « Trump will live on in all of us in the form of long COVID »",
+   "remarque": "Via recherche web ; page Vulture non ouverte (accès bloqué) — à revérifier ; titre du sketch inconnu",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Family Guy",
+   "requetes": "Family Guy long COVID episode mention transcript season (S20-S24)",
+   "langue": "EN",
+   "resultat": "Aucune mention « long COVID » nommée trouvée (S24E07/E09/E17 : mentions Covid simples)",
+   "remarque": "Piste Jon Douglas non confirmée ; mentions Covid simples exclues par les règles",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Autres séries",
+   "requetes": "long covid + Abbott Elementary, South Park, The Conners, Brilliant Minds, Watson, St. Denis Medical, Doc",
+   "langue": "EN",
+   "resultat": "Aucun épisode Covid long trouvé",
+   "remarque": "Doc (Fox) finale S2 : flashbacks Covid aigu / PTSD — exclu (pas de Covid long)",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Stand-up",
+   "requetes": "stand-up special long COVID scrapsfromtheloft 2024-2026",
+   "langue": "EN",
+   "resultat": "Rien de nouveau au-delà de CL013/CL014",
+   "remarque": "Article S014 relu en entier : précisions ajoutées à CL009-CL014 ; 2 candidats dans Saisie agents (Amy Schumer, Feehan/List) ; podcast The Toast exclu (podcast)",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "FR",
+   "domaine": "Fiction",
+   "requetes": "covid long série française réplique épisode 2025 2026 fiction",
+   "langue": "FR",
+   "resultat": "Aucun résultat",
+   "remarque": "« Le printemps le plus long » (2025, Québec) : pandémie aiguë, pas Covid long — hors périmètre",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "FR",
+   "domaine": "Magazines",
+   "requetes": "covid long + Enquête de santé, Zone interdite, Sept à huit, Complément d’enquête 2025-2026",
+   "langue": "FR",
+   "resultat": "Aucun reportage TV trouvé",
+   "remarque": "Articles web repérés (France 3 Régions / ApresJ20, Politis 12/2026) — hors écran",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE",
+   "domaine": "Satire",
+   "requetes": "heute-show, extra 3, Die Anstalt, ZDF Magazin Royale Long Covid 2025-2026",
+   "langue": "DE",
+   "resultat": "Titre de CL008 confirmé (« Chronisch krank, aber niemand glaubt dir », 30/08/2024) ; rien de nouveau probant",
+   "remarque": "Die Anstalt 15/12/2026 : système de santé, Long Covid seulement effleuré — non catalogué",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "Tous",
+   "domaine": "Documentaires récents",
+   "requetes": "long covid new documentary television 2025 2026 UK US DE FR",
+   "langue": "EN",
+   "resultat": "1 piste : BBC World Service « The long haul of long Covid » (Koroshetz, Pinto)",
+   "remarque": "Page illisible ; radio ou TV ? piste ajoutée dans Pistes ; vidéo YouTube repérée mais URL non fiable — non cataloguée",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "DE/US",
+   "domaine": "Vérifications (dates, doublons)",
+   "requetes": "Moviepilot (CL001), pages PBS (CL037/038/039/041), ARD Mediathek (CL019), Curb S12E08, ARTE Regards vs ARTE Re:",
+   "langue": "DE/EN",
+   "resultat": "Dates résolues : CL001 24/11/2026, CL019 06/12/2021, CL037 27/03/2022, CL038 14/10/2021, CL039 04/02/2022, CL041 06/03/2025, CL006 24/03/2024",
+   "remarque": "CL038 et CL039 = segments distincts (pas de doublon) ; CL025/CL033 = même film confirmé ; S020 retiré de CL019 (concerne CL026)",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Validation candidat 1 (Amy Schumer)",
+   "requetes": "« Amy Schumer Presents: Parental Advisory » : nature, date, transcription, bit Distefano",
+   "langue": "EN",
+   "resultat": "Special Netflix du 11/06/2022 (réal. Ryan Polito, invités dont Chris Distefano) ; bit masques de Distefano confirmé (transcription Scraps from the Loft) ; AUCUNE mention du Covid long",
+   "remarque": "REJETÉ : hors périmètre selon règle A13 (mention Covid aigu / masques) ; candidat retiré de Saisie agents",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "Validation candidat 2 (Feehan & List)",
+   "requetes": "« Kerryn Feehan » « Joe List » vidéo réponse Tollemache : identification",
+   "langue": "EN",
+   "resultat": "Vidéo identifiée : podcast Mindful Metal Jacket #98 « This Isn’t Helping Anybody » (YouTube, chaîne Joe List, page ouverte) ; Joe List = mari de Sarah Tollemache ; Kerryn Feehan = humoriste US, hôte du podcast OnlyFeehans",
+   "remarque": "REJETÉ du Catalogue : podcast → exclu selon règle A13 ; fait consigné dans la remarque de CL013 ; candidat retiré de Saisie agents",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "CL013 Tollemache",
+   "requetes": "Sarah Tollemache « Annoying Friend with Long COVID » : spécial 2024, clip YouTube officiel",
+   "langue": "EN",
+   "resultat": "Bit du spécial « B*tth*le Money » (2024) ; clip officiel sur sa chaîne YouTube (page ouverte) ; backlash visible dans les commentaires du clip",
+   "remarque": "CL013 mis à jour : source officielle S063 ajoutée, URL principale = clip, preuve passée à « Confirmé par source »",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  },
+  {
+   "pays": "US",
+   "domaine": "CL011 / CL012 / CL014",
+   "requetes": "SNL S52E05 segment ; Jon Stewart CFS 2026 ; Doug Ouimette date de sortie",
+   "langue": "EN",
+   "resultat": "SNL : blague prononcé en Weekend Update (S52E05, Druski, 08/11/2026) ; Jon Stewart : citation CFS dans le contexte de The Weekly Show (podcast, 2026, couverture hantavirus) — périmètre à trancher ; Ouimette : spécial sorti le 05/01/2024 (Prime Video / Plex)",
+   "remarque": "Sources via recherche uniquement (pages Vulture, X, IMDb non ouvertes) — signalé dans les colonnes À vérifier",
+   "agent": "Mistral Vibe",
+   "date": "2026-12-23"
+  }
+ ],
+ "about": {
+  "titre": "Covid long à l'écran : recensement et consignes pour agents",
+  "etat": "État au 2026-12-23. 45 entrées, 64 sources. Aucun programme n’a été visionné : tout repose sur des synopsis, des articles et des bases de données. Dernières vérifications : Mistral Vibe, 2026-12-23 (candidats de Saisie agents expertisés : 2 rejetés hors périmètre, décisions documentées dans Recherches faites ; CL011/CL012/CL013/CL014 précisés).",
+  "inclure": "Inclure : intrigue, réplique, sketch, spectacle filmé, documentaire ou magazine qui nomme le Covid long ou le montre clairement.",
+  "exclure": "Exclure : simple mention du Covid-19 aigu, du confinement ou des vaccins ; journaux télévisés ; podcasts. Radio, livres et scène : catégorie Hors écran ou remarque explicite.",
+  "em_sfc": "EM/SFC sans lien avec le Covid : à garder seulement comme Contexte ou avec « Non (EM/SFC) ».",
+  "une_ligne": "Une ligne par épisode. Même film diffusé en deux langues : une ligne par version, avec la remarque « même film ».",
+  "preuve_confirme": "Confirmé par source : la source décrit clairement le contenu, et elle est officielle, une base TV fiable ou recoupée par une seconde.",
+  "preuve_unique": "Source unique ou indirecte : une seule source, un wiki, ou l'interprétation d'un auteur.",
+  "preuve_a_confirmer": "À confirmer : signalement sans source consultable (réseau social, souvenir). À laisser dans Pistes tant qu'aucun lien n'existe.",
+  "aucun_resultat": "« Aucun résultat » signifie « non identifié », jamais « n'existe pas ». C'est surtout vrai pour la France, où peu de transcriptions sont en ligne."
+ }
+};
+const FLAGS = {US:'\uD83C\uDDFA\uD83C\uDDF8',UK:'\uD83C\uDDEC\uD83C\uDDE7',FR:'\uD83C\uDDEB\uD83C\uDDF7',DE:'\uD83C\uDDE9\uD83C\uDDEA',CH:'\uD83C\uDDE8\uD83C\uDDED',Autre:'\uD83C\uDF0D'};
+const srcMap = {};
+DATA.sources.forEach(function(s){ srcMap[s.id] = s; });
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function flag(p){ return FLAGS[p] || FLAGS.Autre; }
+function proofClass(p){ if(p.indexOf('Confirm')===0) return 'b-green'; if(p.indexOf('Source unique')===0) return 'b-amber'; return 'b-red'; }
+function proofLabel(p){ if(p.indexOf('Confirm')===0) return 'Confirmé'; if(p.indexOf('Source unique')===0) return 'Source unique'; return 'À confirmer'; }
+function nommeClass(n){ if(n==='Oui') return 'b-green'; if(n==='Non') return 'b-grey'; if(n.indexOf('EM/SFC')>=0) return 'b-blue'; return 'b-amber'; }
+function dateKey(d){ if(!d) return 0; var m = String(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/); return m ? (+m[1])*10000 + (+(m[2]||1))*100 + (+(m[3]||1)) : 0; }
+function fmtDate(d){ return d || 'date inconnue'; }
+function uniq(arr){ var seen={}; return arr.filter(function(x){ if(!x||seen[x]) return false; seen[x]=1; return true; }); }
+
+var state = {tab:'catalogue', q:'', pays:'', cat:'', preuve:'', nomme:'', sort:'date-desc', sq:''};
+
+function renderStats(){
+  var byPays = {}, byPreuve = {};
+  DATA.entries.forEach(function(e){ byPays[e.pays]=(byPays[e.pays]||0)+1; byPreuve[e.preuve]=(byPreuve[e.preuve]||0)+1; });
+  var open = DATA.pistes.filter(function(p){ return p.statut.indexOf('À faire')===0; }).length;
+  var html = '<span class="chip"><b>'+DATA.entries.length+'</b> entrées</span>'
+    + '<span class="chip"><b>'+DATA.sources.length+'</b> sources</span>'
+    + '<span class="chip"><b>'+open+'</b> pistes à faire</span>';
+  Object.keys(byPays).sort().forEach(function(p){ html += '<span class="chip">'+flag(p)+' <b>'+byPays[p]+'</b> '+esc(p)+'</span>'; });
+  html += '<span class="chip"><span class="accent">●</span> <b>'+(byPreuve['Confirmé par source']||0)+'</b> confirmées</span>';
+  html += '<span class="chip"><span style="color:var(--amber)">●</span> <b>'+(byPreuve['Source unique ou indirecte']||0)+'</b> source unique</span>';
+  document.getElementById('stats').innerHTML = html;
+}
+
+function sourceLinks(e){
+  var out = '';
+  var seen = {};
+  e.sources.forEach(function(id){
+    var s = srcMap[id];
+    if(s && s.url && !seen[s.url]){ seen[s.url]=1; out += '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.editeur||id)+' ↗</a>'; }
+  });
+  if(!out && e.url1){ out = '<a href="'+esc(e.url1)+'" target="_blank" rel="noopener">Lien principal ↗</a>'; }
+  if(e.url2 && !seen[e.url2]){ out += '<a href="'+esc(e.url2)+'" target="_blank" rel="noopener">Lien secondaire ↗</a>'; }
+  return out;
+}
+
+function cardHTML(e){
+  var chips = '';
+  if(e.categorie) chips += '<span class="chip-sm">'+esc(e.categorie)+'</span>';
+  if(e.tonalite) chips += '<span class="chip-sm">Ton : '+esc(e.tonalite)+'</span>';
+  if(e.place) chips += '<span class="chip-sm">Place : '+esc(e.place)+'</span>';
+  var n = e['nomme'];
+  if(n) chips += '<span class="badge '+nommeClass(n)+'">Nommé : '+esc(n)+'</span>';
+  var meta = [];
+  if(e.saison) meta.push(esc(e.saison));
+  if(e.diffuseur) meta.push(esc(e.diffuseur));
+  meta.push(esc(fmtDate(e.date)));
+  var h = '<article class="card">'
+    + '<div class="top"><span class="id">'+esc(e.id)+'</span><span><span class="flag">'+flag(e.pays)+'</span> <span class="badge '+proofClass(e.preuve)+'">'+proofLabel(e.preuve)+'</span></span></div>'
+    + '<h3>'+esc(e.programme)+'</h3>'
+    + (e.episode ? '<div class="episode">'+esc(e.episode)+'</div>' : '')
+    + '<div class="meta">'+meta.join('<span>·</span>')+'</div>'
+    + (e.description ? '<p class="desc">'+esc(e.description)+'</p>' : '')
+    + '<div class="chips">'+chips+'</div>'
+    + (e.a_verifier ? '<div class="avert"><b>À vérifier :</b> '+esc(e.a_verifier)+'</div>' : '')
+    + '<div class="links">'+sourceLinks(e)+'</div>'
+    + '<div class="foot"><span>'+(e.trouve_par?'Trouvé par '+esc(e.trouve_par):'')+'</span><span>'+(e.consulte_le?'Consulté le '+esc(e.consulte_le):'')+'</span></div>'
+    + '</article>';
+  return h;
+}
+
+function filteredEntries(){
+  var q = state.q.toLowerCase();
+  var list = DATA.entries.filter(function(e){
+    if(state.pays && e.pays!==state.pays) return false;
+    if(state.cat && e.categorie!==state.cat) return false;
+    if(state.preuve && e.preuve!==state.preuve) return false;
+    if(state.nomme && e['nomme']!==state.nomme) return false;
+    if(q){
+      var hay = [e.id,e.programme,e.episode,e.description,e.diffuseur,e.categorie,e.pays,e.a_verifier].join(' ').toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  var sorters = {
+    'date-desc': function(a,b){ return dateKey(b.date)-dateKey(a.date) || a.programme.localeCompare(b.programme); },
+    'date-asc': function(a,b){ return dateKey(a.date)-dateKey(b.date) || a.programme.localeCompare(b.programme); },
+    'programme': function(a,b){ return a.programme.localeCompare(b.programme) || dateKey(b.date)-dateKey(a.date); },
+    'pays': function(a,b){ return a.pays.localeCompare(b.pays) || dateKey(b.date)-dateKey(a.date); }
+  };
+  list.sort(sorters[state.sort] || sorters['date-desc']);
+  return list;
+}
+
+function renderCards(){
+  var list = filteredEntries();
+  var el = document.getElementById('cards');
+  el.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">Aucune entrée ne correspond aux filtres.</div>';
+  document.getElementById('resultCount').textContent = list.length + ' entrée' + (list.length>1?'s':'') + ' affichée' + (list.length>1?'s':'') + ' sur ' + DATA.entries.length;
+}
+
+function prioClass(p){ if(p==='Haute') return 'b-red'; if(p==='Moyenne') return 'b-amber'; return 'b-grey'; }
+function statutClass(s){ if(s.indexOf('Fait')===0) return 'b-green'; if(s.indexOf('Partiel')===0) return 'b-amber'; return 'b-grey'; }
+function renderPistes(){
+  var html = DATA.pistes.map(function(p){
+    return '<article class="card">'
+      + '<div class="top"><span class="badge '+prioClass(p.priorite)+'">Priorité '+esc(p.priorite)+'</span><span class="badge '+statutClass(p.statut)+'">'+esc(p.statut)+'</span></div>'
+      + '<h3>'+flag(p.pays)+' '+esc(p.cible)+'</h3>'
+      + '<p class="desc">'+esc(p.question)+'</p>'
+      + '<div class="meta"><span>Où : '+esc(p.ou)+'</span></div>'
+      + '<div class="foot"><span>'+(p.pris_en_charge?'Pris en charge par '+esc(p.pris_en_charge):'Non assigné')+'</span><span>'+esc(p.pays)+'</span></div>'
+      + '</article>';
+  }).join('');
+  document.getElementById('pistesList').innerHTML = html || '<div class="empty">Aucune piste.</div>';
+}
+
+function renderSources(){
+  var q = state.sq.toLowerCase();
+  var list = DATA.sources.filter(function(s){
+    if(!q) return true;
+    return [s.id,s.editeur,s.type,s.langue,s.url,s.entrees].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  var html = '<thead><tr><th>ID</th><th>Éditeur</th><th>Type</th><th>Langue</th><th>URL</th><th>Entrées</th><th>Consulté le</th></tr></thead><tbody>';
+  list.forEach(function(s){
+    html += '<tr><td class="id">'+esc(s.id)+'</td><td>'+esc(s.editeur)+'</td><td>'+esc(s.type)+'</td><td>'+esc(s.langue)+'</td>'
+      + '<td>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url.length>60?s.url.slice(0,60)+'…':s.url)+'</a>':'')+'</td>'
+      + '<td>'+esc(s.entrees)+'</td><td>'+esc(s.consulte_le)+'</td></tr>';
+  });
+  html += '</tbody>';
+  var t = document.getElementById('sourcesTable');
+  t.innerHTML = html;
+  if(!list.length){ t.innerHTML = ''; document.getElementById('tab-sources').insertAdjacentHTML('beforeend','<div class="empty" id="srcEmpty">Aucune source ne correspond.</div>'); }
+  else { var e=document.getElementById('srcEmpty'); if(e) e.remove(); }
+}
+
+function renderRech(){
+  var html = DATA.recherches.map(function(r){
+    return '<div class="rech">'
+      + '<div class="head"><span class="badge b-grey">'+esc(r.pays)+'</span><span class="dom">'+esc(r.domaine)+'</span><span class="chip-sm">'+esc(r.langue)+'</span><span class="chip-sm">'+esc(r.date)+'</span></div>'
+      + '<p><span class="lbl">Requêtes</span>'+esc(r.requetes)+'</p>'
+      + '<p><span class="lbl">Résultat</span>'+esc(r.resultat)+'</p>'
+      + (r.remarque?'<p><span class="lbl">Remarque</span>'+esc(r.remarque)+'</p>':'')
+      + '<p style="color:var(--muted);font-size:12px">Agent : '+esc(r.agent)+'</p>'
+      + '</div>';
+  }).join('');
+  document.getElementById('rechList').innerHTML = html || '<div class="empty">Aucune recherche consignée.</div>';
+}
+
+function renderAbout(){
+  var a = DATA.about;
+  var html = '<h2>'+esc(a.titre)+'</h2>'
+    + '<div class="note">'+esc(a.etat)+'</div>'
+    + '<h2>Ce qui compte comme référence</h2><div class="note">'+esc(a.inclure)+'</div>'
+    + '<h2>Exclusions</h2><div class="note">'+esc(a.exclure)+'</div>'
+    + '<div class="note">'+esc(a.em_sfc)+'</div>'
+    + '<div class="note">'+esc(a.une_ligne)+'</div>'
+    + '<h2>Niveaux de preuve</h2><ul>'
+    + '<li><b>Confirmé par source</b> — '+esc(a.preuve_confirme.replace(/^Confirmé par sources*:?s*/,''))+'</li>'
+    + '<li><b>Source unique ou indirecte</b> — '+esc(a.preuve_unique.replace(/^Source unique ou indirectes*:?s*/,''))+'</li>'
+    + '<li><b>À confirmer</b> — '+esc(a.preuve_a_confirmer.replace(/^À confirmers*:?s*/,''))+'</li>'
+    + '</ul>'
+    + '<h2>Bon à savoir</h2><div class="note">'+esc(a.aucun_resultat)+'</div>'
+    + '<h2>Provenance</h2><p>Données extraites du classeur <b>Covid_long_a_l_ecran.xlsx</b> (onglets Catalogue, Sources, Pistes, Recherches faites, Instructions). Page générée le 2026-12-23. Aucune donnée personnelle ; toutes les références pointent vers des sources publiques.</p>';
+  document.getElementById('about').innerHTML = html;
+}
+
+function fillSelect(id, values, label){
+  var sel = document.getElementById(id);
+  uniq(values).sort().forEach(function(v){ if(!v) return; var o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); });
+}
+function switchTab(tab){
+  state.tab = tab;
+  ['catalogue','pistes','sources','recherches','about'].forEach(function(t){
+    document.getElementById('tab-'+t).hidden = (t!==tab);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab')===tab);
+  });
+}
+function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); try{ localStorage.setItem('theme', t); }catch(e){} }
+function initTheme(){
+  var t = 'auto'; try{ t = localStorage.getItem('theme') || 'auto'; }catch(e){}
+  applyTheme(t);
+}
+document.getElementById('themeBtn').addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  var next = cur==='auto' ? 'light' : cur==='light' ? 'dark' : 'auto';
+  applyTheme(next);
+});
+Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
+  b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+});
+var qEl = document.getElementById('q');
+var debounce;
+qEl.addEventListener('input', function(){ clearTimeout(debounce); debounce=setTimeout(function(){ state.q=qEl.value; renderCards(); }, 120); });
+document.getElementById('fPays').addEventListener('change', function(e){ state.pays=e.target.value; renderCards(); });
+document.getElementById('fCat').addEventListener('change', function(e){ state.cat=e.target.value; renderCards(); });
+document.getElementById('fPreuve').addEventListener('change', function(e){ state.preuve=e.target.value; renderCards(); });
+document.getElementById('fNomme').addEventListener('change', function(e){ state.nomme=e.target.value; renderCards(); });
+document.getElementById('fSort').addEventListener('change', function(e){ state.sort=e.target.value; renderCards(); });
+document.getElementById('resetBtn').addEventListener('click', function(){
+  state.q=''; state.pays=''; state.cat=''; state.preuve=''; state.nomme=''; state.sort='date-desc';
+  qEl.value=''; ['fPays','fCat','fPreuve','fNomme'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('fSort').value='date-desc';
+  renderCards();
+});
+var sqEl = document.getElementById('sq');
+sqEl.addEventListener('input', function(){ state.sq=sqEl.value; renderSources(); });
+document.addEventListener('keydown', function(e){
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='SELECT'){ e.preventDefault(); switchTab('catalogue'); qEl.focus(); }
+});
+
+initTheme();
+document.getElementById('subtitle').textContent = DATA.about.etat;
+fillSelect('fPays', DATA.entries.map(function(e){return e.pays;}));
+fillSelect('fCat', DATA.entries.map(function(e){return e.categorie;}));
+fillSelect('fPreuve', DATA.entries.map(function(e){return e.preuve;}));
+fillSelect('fNomme', DATA.entries.map(function(e){return e['nomme'];}));
+renderStats(); renderCards(); renderPistes(); renderSources(); renderRech(); renderAbout();
+document.getElementById('footer').innerHTML = 'Catalogue « Covid long à l\'écran » — '+DATA.entries.length+' entrées, '+DATA.sources.length+' sources · Données du classeur de recherche, mises à jour le 2026-12-23 · Aucun programme n\'a été visionné : tout repose sur des synopsis, articles et bases de données · Raccourci <span class="kbd">/</span> pour rechercher';
+</script>
+</body>
+</html>
