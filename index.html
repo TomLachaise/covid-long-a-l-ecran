@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Covid long à l'écran — catalogue</title>
+<title>Covid long à l'écran — catalogue / Long COVID on screen — catalogue</title>
 <style>
 :root{--bg:#f6f7f9;--fg:#1a2233;--muted:#5b6b7f;--card:#ffffff;--border:#e2e8f0;--soft:#eef2f7;--accent:#0f766e;--accent-soft:#d9f0ee;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--red:#b91c1c;--red-soft:#fee2e2;--blue:#1d4ed8;--blue-soft:#dbeafe;--shadow:0 1px 3px rgba(16,24,40,.08)}
 [data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--border:#334155;--soft:#273449;--accent:#2dd4bf;--accent-soft:#134e4a;--green:#4ade80;--green-soft:#14532d;--amber:#fbbf24;--amber-soft:#451a03;--red:#f87171;--red-soft:#450a0a;--blue:#60a5fa;--blue-soft:#1e3a8a;--shadow:0 1px 3px rgba(0,0,0,.4)}
@@ -13,11 +13,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,Bli
 header{padding:28px 24px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;max-width:1280px;margin:0 auto}
 h1{margin:0;font-size:26px;letter-spacing:-.02em}h1 .accent{color:var(--accent)}
 .subtitle{color:var(--muted);font-size:13px;margin-top:6px;max-width:760px}
-#themeBtn{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
-#themeBtn:hover{border-color:var(--accent)}
+.header-actions{display:flex;gap:8px}
+.hbtn{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:600}
+.hbtn:hover{border-color:var(--accent)}
 .stats{max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--muted);box-shadow:var(--shadow)}
 .chip b{color:var(--fg);font-size:14px}.chip .accent{color:var(--accent)}
+.chip-btn{cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,color .15s}
+.chip-btn:hover{border-color:var(--accent);color:var(--fg)}
+.chip-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
 .tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);display:flex;gap:4px;padding:10px 24px;max-width:1280px;margin:0 auto;overflow-x:auto}
 .tabs button{background:transparent;border:none;color:var(--muted);font-size:14px;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--fg);background:var(--soft)}
@@ -73,10 +77,13 @@ footer{max-width:1280px;margin:0 auto;padding:20px 24px 34px;border-top:1px soli
 <body>
 <header>
   <div>
-    <h1>Covid long <span class="accent">à l'écran</span></h1>
+    <h1 id="h1title">Covid long <span class="accent">à l'écran</span></h1>
     <div class="subtitle" id="subtitle"></div>
   </div>
-  <button id="themeBtn" title="Changer de thème">◐ Thème</button>
+  <div class="header-actions">
+    <button class="hbtn" id="langBtn" title="Language / Langue">EN</button>
+    <button class="hbtn" id="themeBtn" title="Thème / Theme">◐</button>
+  </div>
 </header>
 <section class="stats" id="stats"></section>
 <nav class="tabs" id="tabs">
@@ -89,25 +96,20 @@ footer{max-width:1280px;margin:0 auto;padding:20px 24px 34px;border-top:1px soli
 <main>
   <section id="tab-catalogue">
     <div class="toolbar">
-      <input type="search" id="q" placeholder="Rechercher (programme, épisode, description, diffuseur…) — touche /">
-      <select id="fPays"><option value="">Tous les pays</option></select>
-      <select id="fCat"><option value="">Toutes catégories</option></select>
-      <select id="fPreuve"><option value="">Tous niveaux de preuve</option></select>
-      <select id="fNomme"><option value="">Covid long nommé : tous</option></select>
-      <select id="fSort">
-        <option value="date-desc">Date ↓ (récent d'abord)</option>
-        <option value="date-asc">Date ↑</option>
-        <option value="programme">Programme A→Z</option>
-        <option value="pays">Pays</option>
-      </select>
-      <button id="resetBtn" style="background:var(--card);color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:13px">Réinitialiser</button>
+      <input type="search" id="q" placeholder="Rechercher…">
+      <select id="fPays"></select>
+      <select id="fCat"></select>
+      <select id="fPreuve"></select>
+      <select id="fNomme"></select>
+      <select id="fSort"></select>
+      <button class="hbtn" id="resetBtn">↺</button>
     </div>
     <div id="resultCount"></div>
     <div class="grid" id="cards"></div>
   </section>
   <section id="tab-pistes" hidden><div class="grid" id="pistesList"></div></section>
   <section id="tab-sources" hidden>
-    <div class="toolbar-sources"><input type="search" id="sq" placeholder="Filtrer les sources (éditeur, type, URL…)"></div>
+    <div class="toolbar-sources"><input type="search" id="sq" placeholder="Filtrer…"></div>
     <div style="overflow-x:auto"><table id="sourcesTable"></table></div>
   </section>
   <section id="tab-recherches" hidden><div id="rechList"></div></section>
@@ -2124,65 +2126,166 @@ const DATA = {
 const FLAGS = {US:'\uD83C\uDDFA\uD83C\uDDF8',UK:'\uD83C\uDDEC\uD83C\uDDE7',FR:'\uD83C\uDDEB\uD83C\uDDF7',DE:'\uD83C\uDDE9\uD83C\uDDEA',CH:'\uD83C\uDDE8\uD83C\uDDED',Autre:'\uD83C\uDF0D'};
 const srcMap = {};
 DATA.sources.forEach(function(s){ srcMap[s.id] = s; });
+
+const I18N = {
+fr:{
+  tab_catalogue:'Catalogue', tab_pistes:'Pistes', tab_sources:'Sources', tab_recherches:'Recherches', tab_about:'À propos',
+  search_ph:'Rechercher (programme, épisode, description, diffuseur…) — touche /',
+  src_ph:'Filtrer les sources (éditeur, type, URL…)',
+  all_pays:'Tous les pays', all_cat:'Toutes catégories', all_preuve:'Tous niveaux de preuve', all_nomme:'Covid long nommé : tous',
+  sort_date_desc:'Date ↓ (récent d\'abord)', sort_date_asc:'Date ↑', sort_programme:'Programme A→Z', sort_pays:'Pays',
+  reset_title:'Réinitialiser les filtres',
+  shown:'{n} entrée(s) affichée(s) sur {total}',
+  empty_cards:'Aucune entrée ne correspond aux filtres.', empty_pistes:'Aucune piste.', empty_sources:'Aucune source ne correspond.', empty_rech:'Aucune recherche consignée.',
+  st_entries:'entrées', st_sources:'sources', st_open:'pistes à faire', st_confirmed:'confirmées', st_single:'source unique',
+  chip_filter:'Filtrer : {v}', chip_all:'Tout afficher', chip_leads:'Voir les pistes', chip_sources:'Voir les sources',
+  l_ton:'Ton : ', l_place:'Place : ', l_nomme:'Nommé : ', l_avoir:'À vérifier : ', l_trouve:'Trouvé par ', l_consulte:'Consulté le ',
+  l_date_unknown:'date inconnue', l_ou:'Où : ', l_unassigned:'Non assigné', l_prio:'Priorité ',
+  l_queries:'Requêtes', l_result:'Résultat', l_remark:'Remarque', l_agent:'Agent : ',
+  th_id:'ID', th_editeur:'Éditeur', th_type:'Type', th_langue:'Langue', th_url:'URL', th_entrees:'Entrées', th_consulte:'Consulté le',
+  h_refs:'Ce qui compte comme référence', h_excl:'Exclusions', h_proof:'Niveaux de preuve', h_good:'Bon à savoir', h_prov:'Provenance',
+  proof_confirmed:'Confirmé', proof_single:'Source unique', proof_toconfirm:'À confirmer',
+  data_note:'',
+  footer:'Catalogue « Covid long à l\'écran » — {n} entrées, {s} sources · Données du classeur de recherche, mises à jour le 2026-12-23 · Aucun programme n\'a été visionné : tout repose sur des synopsis, articles et bases de données · Raccourci / pour rechercher · Onglets partageables via l\'URL (#tab=…)'
+},
+en:{
+  tab_catalogue:'Catalogue', tab_pistes:'Leads', tab_sources:'Sources', tab_recherches:'Search log', tab_about:'About',
+  search_ph:'Search (programme, episode, description, broadcaster…) — press /',
+  src_ph:'Filter sources (publisher, type, URL…)',
+  all_pays:'All countries', all_cat:'All categories', all_preuve:'All proof levels', all_nomme:'Long COVID named: all',
+  sort_date_desc:'Date ↓ (newest first)', sort_date_asc:'Date ↑', sort_programme:'Programme A→Z', sort_pays:'Country',
+  reset_title:'Reset filters',
+  shown:'{n} of {total} entries shown',
+  empty_cards:'No entry matches the filters.', empty_pistes:'No leads.', empty_sources:'No source matches.', empty_rech:'No search logged.',
+  st_entries:'entries', st_sources:'sources', st_open:'open leads', st_confirmed:'confirmed', st_single:'single source',
+  chip_filter:'Filter: {v}', chip_all:'Show all', chip_leads:'View leads', chip_sources:'View sources',
+  l_ton:'Tone: ', l_place:'Role: ', l_nomme:'Named: ', l_avoir:'To verify: ', l_trouve:'Found by ', l_consulte:'Checked on ',
+  l_date_unknown:'unknown date', l_ou:'Where: ', l_unassigned:'Unassigned', l_prio:'Priority ',
+  l_queries:'Queries', l_result:'Result', l_remark:'Note', l_agent:'Agent: ',
+  th_id:'ID', th_editeur:'Publisher', th_type:'Type', th_langue:'Lang', th_url:'URL', th_entrees:'Entries', th_consulte:'Checked on',
+  h_refs:'What counts as a reference', h_excl:'Exclusions', h_proof:'Proof levels', h_good:'Good to know', h_prov:'Provenance',
+  proof_confirmed:'Confirmed', proof_single:'Single source', proof_toconfirm:'To confirm',
+  data_note:'Entry descriptions and notes are in French (source data).',
+  etat:'Status as of 2026-12-23. {n} entries, {s} sources. No programme has been watched: everything relies on synopses, articles and databases. Latest checks: Mistral Vibe, 2026-12-23.',
+  a_inclure:'Include: plotlines, lines of dialogue, sketches, filmed performances, documentaries or magazine shows that name Long COVID or show it clearly.',
+  a_exclure:'Exclude: simple mentions of acute COVID-19, lockdown or vaccines; TV news; podcasts. Radio, books and stage: off-screen category or an explicit remark.',
+  a_em_sfc:'ME/CFS without a link to COVID: keep only as context or with "Non (EM/SFC)".',
+  a_une_ligne:'One line per episode. Same film broadcast in two languages: one line per version, with the remark "même film" (same film).',
+  a_preuve_confirme:'Confirmed by source: the source clearly describes the content, and it is official, a reliable TV database, or corroborated by a second source.',
+  a_preuve_unique:'Single or indirect source: one source only, a wiki, or an author\'s interpretation.',
+  a_preuve_a_confirmer:'To confirm: a report without a consultable source (social media, memory). Keep in Leads until a link exists.',
+  a_aucun:'"No result" means "not identified", never "does not exist". This is especially true for France, where few transcripts are online.',
+  a_prov:'Data extracted from the workbook Covid_long_a_l_ecran.xlsx (Catalogue, Sources, Pistes, Recherches faites, Instructions tabs). Page generated on 2026-12-23. No personal data; all references point to public sources.',
+  footer:'"Covid long à l\'écran" catalogue — {n} entries, {s} sources · Research workbook data, updated 2026-12-23 · No programme has been watched: everything relies on synopses, articles and databases · Press / to search · Shareable tabs via URL (#tab=…)'
+}};
+
+const MAPS = {
+cat:{'Fiction - intrigue':'Fiction - plotline','Fiction - réplique':'Fiction - dialogue','Satire / sketch TV':'Satire / TV sketch','Stand-up':'Stand-up','Humour web':'Web humour','Documentaire / magazine':'Documentary / magazine','Hors écran':'Off-screen','Contexte':'Context'},
+ton:{'Empathique':'Empathetic','Informatif':'Informative','Militant / soutien':'Advocacy / support','Satirique':'Satirical','Comique neutre':'Neutral comedy','Moqueur / contesté':'Mocking / contested','À déterminer':'To determine','Sans objet':'N/A'},
+place:{'Central':'Central','Secondaire':'Secondary','Allusion':'Allusion','Implicite':'Implicit','Absent':'Absent','À déterminer':'To determine'},
+nomme:{'Oui':'Yes','Non':'No','Non (EM/SFC)':'No (ME/CFS)','À vérifier':'To verify'},
+prio:{'Haute':'High','Moyenne':'Medium','Basse':'Low'}
+};
+
+var state = {tab:'catalogue', lang:'fr', q:'', pays:'', cat:'', preuve:'', nomme:'', sort:'date-desc', sq:''};
+
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function flag(p){ return FLAGS[p] || FLAGS.Autre; }
+function t(key){ var d = I18N[state.lang] || I18N.fr; return d[key] != null ? d[key] : (I18N.fr[key] || key); }
+function tf(key, vars){ var s = t(key); Object.keys(vars).forEach(function(k){ s = s.split('{'+k+'}').join(vars[k]); }); return s; }
+function disp(kind, v){ if(state.lang==='en' && MAPS[kind] && MAPS[kind][v]) return MAPS[kind][v]; return v; }
 function proofClass(p){ if(p.indexOf('Confirm')===0) return 'b-green'; if(p.indexOf('Source unique')===0) return 'b-amber'; return 'b-red'; }
-function proofLabel(p){ if(p.indexOf('Confirm')===0) return 'Confirmé'; if(p.indexOf('Source unique')===0) return 'Source unique'; return 'À confirmer'; }
+function proofLabel(p){ if(p.indexOf('Confirm')===0) return t('proof_confirmed'); if(p.indexOf('Source unique')===0) return t('proof_single'); return t('proof_toconfirm'); }
 function nommeClass(n){ if(n==='Oui') return 'b-green'; if(n==='Non') return 'b-grey'; if(n.indexOf('EM/SFC')>=0) return 'b-blue'; return 'b-amber'; }
 function dateKey(d){ if(!d) return 0; var m = String(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/); return m ? (+m[1])*10000 + (+(m[2]||1))*100 + (+(m[3]||1)) : 0; }
-function fmtDate(d){ return d || 'date inconnue'; }
+function fmtDate(d){ return d || t('l_date_unknown'); }
 function uniq(arr){ var seen={}; return arr.filter(function(x){ if(!x||seen[x]) return false; seen[x]=1; return true; }); }
 
-var state = {tab:'catalogue', q:'', pays:'', cat:'', preuve:'', nomme:'', sort:'date-desc', sq:''};
+function parseHash(){
+  var h = location.hash.replace(/^#/, ''); var params = {};
+  h.split('&').forEach(function(kv){ var p = kv.split('='); if(p[0]) params[p[0]] = decodeURIComponent(p[1]||''); });
+  return params;
+}
+function updateHash(){ try{ history.replaceState(null, '', '#tab=' + state.tab + '&lang=' + state.lang); }catch(e){ location.hash = 'tab=' + state.tab + '&lang=' + state.lang; } }
+function switchTab(tab, fromHash){
+  if(!document.getElementById('tab-'+tab)) tab = 'catalogue';
+  state.tab = tab;
+  ['catalogue','pistes','sources','recherches','about'].forEach(function(x){ document.getElementById('tab-'+x).hidden = (x!==tab); });
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('active', b.getAttribute('data-tab')===tab); });
+  if(!fromHash) updateHash();
+}
+function setLang(lang, fromHash){
+  state.lang = (lang==='en') ? 'en' : 'fr';
+  try{ localStorage.setItem('lang', state.lang); }catch(e){}
+  document.documentElement.setAttribute('lang', state.lang);
+  document.getElementById('langBtn').textContent = state.lang==='fr' ? 'EN' : 'FR';
+  updateStaticLabels(); buildSelects(); renderAll();
+  if(!fromHash) updateHash();
+}
+function renderAll(){ renderStats(); renderCards(); renderPistes(); renderSources(); renderRech(); renderAbout(); }
 
 function renderStats(){
   var byPays = {}, byPreuve = {};
   DATA.entries.forEach(function(e){ byPays[e.pays]=(byPays[e.pays]||0)+1; byPreuve[e.preuve]=(byPreuve[e.preuve]||0)+1; });
   var open = DATA.pistes.filter(function(p){ return p.statut.indexOf('À faire')===0; }).length;
-  var html = '<span class="chip"><b>'+DATA.entries.length+'</b> entrées</span>'
-    + '<span class="chip"><b>'+DATA.sources.length+'</b> sources</span>'
-    + '<span class="chip"><b>'+open+'</b> pistes à faire</span>';
-  Object.keys(byPays).sort().forEach(function(p){ html += '<span class="chip">'+flag(p)+' <b>'+byPays[p]+'</b> '+esc(p)+'</span>'; });
-  html += '<span class="chip"><span class="accent">●</span> <b>'+(byPreuve['Confirmé par source']||0)+'</b> confirmées</span>';
-  html += '<span class="chip"><span style="color:var(--amber)">●</span> <b>'+(byPreuve['Source unique ou indirecte']||0)+'</b> source unique</span>';
+  var noFilter = !state.pays && !state.cat && !state.preuve && !state.nomme && !state.q;
+  function chipBtn(kind, value, htmlLabel, title, active){
+    return '<button type="button" class="chip chip-btn'+(active?' active':'')+'" data-kind="'+kind+'" data-value="'+esc(value)+'" title="'+esc(title)+'">'+htmlLabel+'</button>';
+  }
+  var html = chipBtn('all','', '<b>'+DATA.entries.length+'</b> '+t('st_entries'), t('chip_all'), noFilter)
+    + chipBtn('sources','', '<b>'+DATA.sources.length+'</b> '+t('st_sources'), t('chip_sources'), false)
+    + chipBtn('leads','', '<b>'+open+'</b> '+t('st_open'), t('chip_leads'), false);
+  Object.keys(byPays).sort().forEach(function(p){ html += chipBtn('pays', p, flag(p)+' <b>'+byPays[p]+'</b> '+esc(p), tf('chip_filter',{v:p}), state.pays===p); });
+  html += chipBtn('preuve','Confirmé par source', '<span class="accent">●</span> <b>'+(byPreuve['Confirmé par source']||0)+'</b> '+t('st_confirmed'), tf('chip_filter',{v:t('proof_confirmed')}), state.preuve==='Confirmé par source');
+  html += chipBtn('preuve','Source unique ou indirecte', '<span style="color:var(--amber)">●</span> <b>'+(byPreuve['Source unique ou indirecte']||0)+'</b> '+t('st_single'), tf('chip_filter',{v:t('proof_single')}), state.preuve==='Source unique ou indirecte');
   document.getElementById('stats').innerHTML = html;
 }
 
+document.getElementById('stats').addEventListener('click', function(ev){
+  var btn = ev.target.closest ? ev.target.closest('.chip-btn') : null;
+  if(!btn) return;
+  var kind = btn.getAttribute('data-kind'), val = btn.getAttribute('data-value');
+  if(kind==='leads'){ switchTab('pistes'); return; }
+  if(kind==='sources'){ switchTab('sources'); return; }
+  if(kind==='all'){ state.pays=''; state.cat=''; state.preuve=''; state.nomme=''; state.q=''; document.getElementById('q').value=''; }
+  else if(kind==='pays'){ state.pays = (state.pays===val) ? '' : val; }
+  else if(kind==='preuve'){ state.preuve = (state.preuve===val) ? '' : val; }
+  buildSelects(); renderCards(); switchTab('catalogue');
+});
+
 function sourceLinks(e){
-  var out = '';
-  var seen = {};
+  var out = ''; var seen = {};
   e.sources.forEach(function(id){
     var s = srcMap[id];
     if(s && s.url && !seen[s.url]){ seen[s.url]=1; out += '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.editeur||id)+' ↗</a>'; }
   });
-  if(!out && e.url1){ out = '<a href="'+esc(e.url1)+'" target="_blank" rel="noopener">Lien principal ↗</a>'; }
-  if(e.url2 && !seen[e.url2]){ out += '<a href="'+esc(e.url2)+'" target="_blank" rel="noopener">Lien secondaire ↗</a>'; }
+  if(!out && e.url1){ out = '<a href="'+esc(e.url1)+'" target="_blank" rel="noopener">↗</a>'; }
+  if(e.url2 && !seen[e.url2]){ out += '<a href="'+esc(e.url2)+'" target="_blank" rel="noopener">↗</a>'; }
   return out;
 }
 
 function cardHTML(e){
   var chips = '';
-  if(e.categorie) chips += '<span class="chip-sm">'+esc(e.categorie)+'</span>';
-  if(e.tonalite) chips += '<span class="chip-sm">Ton : '+esc(e.tonalite)+'</span>';
-  if(e.place) chips += '<span class="chip-sm">Place : '+esc(e.place)+'</span>';
+  if(e.categorie) chips += '<span class="chip-sm">'+esc(disp('cat', e.categorie))+'</span>';
+  if(e.tonalite) chips += '<span class="chip-sm">'+esc(t('l_ton')+disp('ton', e.tonalite))+'</span>';
+  if(e.place) chips += '<span class="chip-sm">'+esc(t('l_place')+disp('place', e.place))+'</span>';
   var n = e['nomme'];
-  if(n) chips += '<span class="badge '+nommeClass(n)+'">Nommé : '+esc(n)+'</span>';
+  if(n) chips += '<span class="badge '+nommeClass(n)+'">'+esc(t('l_nomme')+disp('nomme', n))+'</span>';
   var meta = [];
   if(e.saison) meta.push(esc(e.saison));
   if(e.diffuseur) meta.push(esc(e.diffuseur));
   meta.push(esc(fmtDate(e.date)));
-  var h = '<article class="card">'
+  return '<article class="card">'
     + '<div class="top"><span class="id">'+esc(e.id)+'</span><span><span class="flag">'+flag(e.pays)+'</span> <span class="badge '+proofClass(e.preuve)+'">'+proofLabel(e.preuve)+'</span></span></div>'
     + '<h3>'+esc(e.programme)+'</h3>'
     + (e.episode ? '<div class="episode">'+esc(e.episode)+'</div>' : '')
     + '<div class="meta">'+meta.join('<span>·</span>')+'</div>'
     + (e.description ? '<p class="desc">'+esc(e.description)+'</p>' : '')
     + '<div class="chips">'+chips+'</div>'
-    + (e.a_verifier ? '<div class="avert"><b>À vérifier :</b> '+esc(e.a_verifier)+'</div>' : '')
+    + (e.a_verifier ? '<div class="avert"><b>'+esc(t('l_avoir'))+'</b> '+esc(e.a_verifier)+'</div>' : '')
     + '<div class="links">'+sourceLinks(e)+'</div>'
-    + '<div class="foot"><span>'+(e.trouve_par?'Trouvé par '+esc(e.trouve_par):'')+'</span><span>'+(e.consulte_le?'Consulté le '+esc(e.consulte_le):'')+'</span></div>'
+    + '<div class="foot"><span>'+(e.trouve_par?t('l_trouve')+esc(e.trouve_par):'')+'</span><span>'+(e.consulte_le?t('l_consulte')+esc(e.consulte_le):'')+'</span></div>'
     + '</article>';
-  return h;
 }
 
 function filteredEntries(){
@@ -2210,9 +2313,9 @@ function filteredEntries(){
 
 function renderCards(){
   var list = filteredEntries();
-  var el = document.getElementById('cards');
-  el.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">Aucune entrée ne correspond aux filtres.</div>';
-  document.getElementById('resultCount').textContent = list.length + ' entrée' + (list.length>1?'s':'') + ' affichée' + (list.length>1?'s':'') + ' sur ' + DATA.entries.length;
+  document.getElementById('cards').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">'+esc(t('empty_cards'))+'</div>';
+  document.getElementById('resultCount').textContent = tf('shown', {n:list.length, total:DATA.entries.length});
+  renderStats();
 }
 
 function prioClass(p){ if(p==='Haute') return 'b-red'; if(p==='Moyenne') return 'b-amber'; return 'b-grey'; }
@@ -2220,14 +2323,14 @@ function statutClass(s){ if(s.indexOf('Fait')===0) return 'b-green'; if(s.indexO
 function renderPistes(){
   var html = DATA.pistes.map(function(p){
     return '<article class="card">'
-      + '<div class="top"><span class="badge '+prioClass(p.priorite)+'">Priorité '+esc(p.priorite)+'</span><span class="badge '+statutClass(p.statut)+'">'+esc(p.statut)+'</span></div>'
+      + '<div class="top"><span class="badge '+prioClass(p.priorite)+'">'+esc(t('l_prio')+disp('prio', p.priorite))+'</span><span class="badge '+statutClass(p.statut)+'">'+esc(p.statut)+'</span></div>'
       + '<h3>'+flag(p.pays)+' '+esc(p.cible)+'</h3>'
       + '<p class="desc">'+esc(p.question)+'</p>'
-      + '<div class="meta"><span>Où : '+esc(p.ou)+'</span></div>'
-      + '<div class="foot"><span>'+(p.pris_en_charge?'Pris en charge par '+esc(p.pris_en_charge):'Non assigné')+'</span><span>'+esc(p.pays)+'</span></div>'
+      + '<div class="meta"><span>'+esc(t('l_ou')+p.ou)+'</span></div>'
+      + '<div class="foot"><span>'+(p.pris_en_charge?esc(p.pris_en_charge):esc(t('l_unassigned')))+'</span><span>'+esc(p.pays)+'</span></div>'
       + '</article>';
   }).join('');
-  document.getElementById('pistesList').innerHTML = html || '<div class="empty">Aucune piste.</div>';
+  document.getElementById('pistesList').innerHTML = html || '<div class="empty">'+esc(t('empty_pistes'))+'</div>';
 }
 
 function renderSources(){
@@ -2236,78 +2339,101 @@ function renderSources(){
     if(!q) return true;
     return [s.id,s.editeur,s.type,s.langue,s.url,s.entrees].join(' ').toLowerCase().indexOf(q)>=0;
   });
-  var html = '<thead><tr><th>ID</th><th>Éditeur</th><th>Type</th><th>Langue</th><th>URL</th><th>Entrées</th><th>Consulté le</th></tr></thead><tbody>';
+  var html = '<thead><tr><th>'+esc(t('th_id'))+'</th><th>'+esc(t('th_editeur'))+'</th><th>'+esc(t('th_type'))+'</th><th>'+esc(t('th_langue'))+'</th><th>'+esc(t('th_url'))+'</th><th>'+esc(t('th_entrees'))+'</th><th>'+esc(t('th_consulte'))+'</th></tr></thead><tbody>';
   list.forEach(function(s){
     html += '<tr><td class="id">'+esc(s.id)+'</td><td>'+esc(s.editeur)+'</td><td>'+esc(s.type)+'</td><td>'+esc(s.langue)+'</td>'
       + '<td>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url.length>60?s.url.slice(0,60)+'…':s.url)+'</a>':'')+'</td>'
       + '<td>'+esc(s.entrees)+'</td><td>'+esc(s.consulte_le)+'</td></tr>';
   });
   html += '</tbody>';
-  var t = document.getElementById('sourcesTable');
-  t.innerHTML = html;
-  if(!list.length){ t.innerHTML = ''; document.getElementById('tab-sources').insertAdjacentHTML('beforeend','<div class="empty" id="srcEmpty">Aucune source ne correspond.</div>'); }
-  else { var e=document.getElementById('srcEmpty'); if(e) e.remove(); }
+  document.getElementById('sourcesTable').innerHTML = list.length ? html : '';
+  var old = document.getElementById('srcEmpty'); if(old) old.remove();
+  if(!list.length) document.getElementById('tab-sources').insertAdjacentHTML('beforeend','<div class="empty" id="srcEmpty">'+esc(t('empty_sources'))+'</div>');
 }
 
 function renderRech(){
   var html = DATA.recherches.map(function(r){
     return '<div class="rech">'
       + '<div class="head"><span class="badge b-grey">'+esc(r.pays)+'</span><span class="dom">'+esc(r.domaine)+'</span><span class="chip-sm">'+esc(r.langue)+'</span><span class="chip-sm">'+esc(r.date)+'</span></div>'
-      + '<p><span class="lbl">Requêtes</span>'+esc(r.requetes)+'</p>'
-      + '<p><span class="lbl">Résultat</span>'+esc(r.resultat)+'</p>'
-      + (r.remarque?'<p><span class="lbl">Remarque</span>'+esc(r.remarque)+'</p>':'')
-      + '<p style="color:var(--muted);font-size:12px">Agent : '+esc(r.agent)+'</p>'
+      + '<p><span class="lbl">'+esc(t('l_queries'))+'</span>'+esc(r.requetes)+'</p>'
+      + '<p><span class="lbl">'+esc(t('l_result'))+'</span>'+esc(r.resultat)+'</p>'
+      + (r.remarque?'<p><span class="lbl">'+esc(t('l_remark'))+'</span>'+esc(r.remarque)+'</p>':'')
+      + '<p style="color:var(--muted);font-size:12px">'+esc(t('l_agent'))+esc(r.agent)+'</p>'
       + '</div>';
   }).join('');
-  document.getElementById('rechList').innerHTML = html || '<div class="empty">Aucune recherche consignée.</div>';
+  document.getElementById('rechList').innerHTML = html || '<div class="empty">'+esc(t('empty_rech'))+'</div>';
 }
 
 function renderAbout(){
-  var a = DATA.about;
-  var html = '<h2>'+esc(a.titre)+'</h2>'
-    + '<div class="note">'+esc(a.etat)+'</div>'
-    + '<h2>Ce qui compte comme référence</h2><div class="note">'+esc(a.inclure)+'</div>'
-    + '<h2>Exclusions</h2><div class="note">'+esc(a.exclure)+'</div>'
-    + '<div class="note">'+esc(a.em_sfc)+'</div>'
-    + '<div class="note">'+esc(a.une_ligne)+'</div>'
-    + '<h2>Niveaux de preuve</h2><ul>'
-    + '<li><b>Confirmé par source</b> — '+esc(a.preuve_confirme.replace(/^Confirmé par sources*:?s*/,''))+'</li>'
-    + '<li><b>Source unique ou indirecte</b> — '+esc(a.preuve_unique.replace(/^Source unique ou indirectes*:?s*/,''))+'</li>'
-    + '<li><b>À confirmer</b> — '+esc(a.preuve_a_confirmer.replace(/^À confirmers*:?s*/,''))+'</li>'
-    + '</ul>'
-    + '<h2>Bon à savoir</h2><div class="note">'+esc(a.aucun_resultat)+'</div>'
-    + '<h2>Provenance</h2><p>Données extraites du classeur <b>Covid_long_a_l_ecran.xlsx</b> (onglets Catalogue, Sources, Pistes, Recherches faites, Instructions). Page générée le 2026-12-23. Aucune donnée personnelle ; toutes les références pointent vers des sources publiques.</p>';
+  var a = DATA.about; var en = state.lang==='en'; var I = I18N.en;
+  var html = '<h2>'+esc(en?'Long COVID on screen — catalogue':a.titre)+'</h2>';
+  html += '<div class="note">'+esc(en ? tf('etat',{n:DATA.entries.length, s:DATA.sources.length}) : a.etat)+'</div>';
+  html += '<h2>'+esc(t('h_refs'))+'</h2><div class="note">'+esc(en?I.a_inclure:a.inclure)+'</div>';
+  html += '<h2>'+esc(t('h_excl'))+'</h2><div class="note">'+esc(en?I.a_exclure:a.exclure)+'</div>';
+  html += '<div class="note">'+esc(en?I.a_em_sfc:a.em_sfc)+'</div>';
+  html += '<div class="note">'+esc(en?I.a_une_ligne:a.une_ligne)+'</div>';
+  html += '<h2>'+esc(t('h_proof'))+'</h2><ul>'
+    + '<li><b>'+esc(t('proof_confirmed'))+'</b> — '+esc(en?I.a_preuve_confirme:a.preuve_confirme.replace(/^Confirmé par source\s*:?\s*/,''))+'</li>'
+    + '<li><b>'+esc(t('proof_single'))+'</b> — '+esc(en?I.a_preuve_unique:a.preuve_unique.replace(/^Source unique ou indirecte\s*:?\s*/,''))+'</li>'
+    + '<li><b>'+esc(t('proof_toconfirm'))+'</b> — '+esc(en?I.a_preuve_a_confirmer:a.preuve_a_confirmer.replace(/^À confirmer\s*:?\s*/,''))+'</li>'
+    + '</ul>';
+  html += '<h2>'+esc(t('h_good'))+'</h2><div class="note">'+esc(en?I.a_aucun:a.aucun_resultat)+'</div>';
+  html += '<h2>'+esc(t('h_prov'))+'</h2><p>'+esc(en?I.a_prov:'Données extraites du classeur <b>Covid_long_a_l_ecran.xlsx</b> (onglets Catalogue, Sources, Pistes, Recherches faites, Instructions). Page générée le 2026-12-23. Aucune donnée personnelle ; toutes les références pointent vers des sources publiques.')+'</p>';
   document.getElementById('about').innerHTML = html;
 }
 
-function fillSelect(id, values, label){
-  var sel = document.getElementById(id);
-  uniq(values).sort().forEach(function(v){ if(!v) return; var o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); });
-}
-function switchTab(tab){
-  state.tab = tab;
-  ['catalogue','pistes','sources','recherches','about'].forEach(function(t){
-    document.getElementById('tab-'+t).hidden = (t!==tab);
+function buildSelects(){
+  function fill(id, allKey, values, dispKind, current){
+    var sel = document.getElementById(id);
+    sel.innerHTML = '<option value="">'+esc(t(allKey))+'</option>';
+    uniq(values).sort().forEach(function(v){
+      if(!v) return;
+      var o = document.createElement('option'); o.value = v; o.textContent = dispKind ? disp(dispKind, v) : v; sel.appendChild(o);
+    });
+    sel.value = current || '';
+  }
+  fill('fPays','all_pays', DATA.entries.map(function(e){return e.pays;}), null, state.pays);
+  fill('fCat','all_cat', DATA.entries.map(function(e){return e.categorie;}), 'cat', state.cat);
+  fill('fPreuve','all_preuve', DATA.entries.map(function(e){return e.preuve;}), null, state.preuve);
+  fill('fNomme','all_nomme', DATA.entries.map(function(e){return e['nomme'];}), 'nomme', state.nomme);
+  var sortSel = document.getElementById('fSort');
+  sortSel.innerHTML = '';
+  [['date-desc','sort_date_desc'],['date-asc','sort_date_asc'],['programme','sort_programme'],['pays','sort_pays']].forEach(function(p){
+    var o = document.createElement('option'); o.value = p[0]; o.textContent = t(p[1]); sortSel.appendChild(o);
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
-    b.classList.toggle('active', b.getAttribute('data-tab')===tab);
-  });
+  sortSel.value = state.sort;
 }
-function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); try{ localStorage.setItem('theme', t); }catch(e){} }
-function initTheme(){
-  var t = 'auto'; try{ t = localStorage.getItem('theme') || 'auto'; }catch(e){}
-  applyTheme(t);
+
+function updateStaticLabels(){
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.textContent = t('tab_'+b.getAttribute('data-tab')); });
+  document.getElementById('q').placeholder = t('search_ph');
+  document.getElementById('sq').placeholder = t('src_ph');
+  document.getElementById('resetBtn').title = t('reset_title');
+  document.getElementById('h1title').innerHTML = state.lang==='en' ? 'Long COVID <span class="accent">on screen</span>' : 'Covid long <span class="accent">à l\'écran</span>';
+  document.title = state.lang==='en' ? 'Long COVID on screen — catalogue' : 'Covid long à l\'écran — catalogue';
+  var sub = state.lang==='en' ? tf('etat',{n:DATA.entries.length, s:DATA.sources.length}) + ' ' + t('data_note') : DATA.about.etat;
+  document.getElementById('subtitle').textContent = sub;
+  document.getElementById('footer').innerHTML = tf('footer', {n:DATA.entries.length, s:DATA.sources.length}).replace('/ pour', ' <span class="kbd">/</span> '+ (state.lang==='en'?'to search':'pour') +' — ');
 }
+
+function applyTheme(th){ document.documentElement.setAttribute('data-theme', th); try{ localStorage.setItem('theme', th); }catch(e){} }
+function initTheme(){ var th='auto'; try{ th = localStorage.getItem('theme')||'auto'; }catch(e){} applyTheme(th); }
+
 document.getElementById('themeBtn').addEventListener('click', function(){
   var cur = document.documentElement.getAttribute('data-theme');
-  var next = cur==='auto' ? 'light' : cur==='light' ? 'dark' : 'auto';
-  applyTheme(next);
+  applyTheme(cur==='auto' ? 'light' : cur==='light' ? 'dark' : 'auto');
 });
+document.getElementById('langBtn').addEventListener('click', function(){ setLang(state.lang==='fr'?'en':'fr'); });
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){
   b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
 });
-var qEl = document.getElementById('q');
-var debounce;
+window.addEventListener('hashchange', function(){
+  var p = parseHash();
+  if(p.tab) switchTab(p.tab, true);
+  if(p.lang && p.lang!==state.lang) setLang(p.lang, true);
+});
+
+var qEl = document.getElementById('q'); var debounce;
 qEl.addEventListener('input', function(){ clearTimeout(debounce); debounce=setTimeout(function(){ state.q=qEl.value; renderCards(); }, 120); });
 document.getElementById('fPays').addEventListener('change', function(e){ state.pays=e.target.value; renderCards(); });
 document.getElementById('fCat').addEventListener('change', function(e){ state.cat=e.target.value; renderCards(); });
@@ -2316,9 +2442,7 @@ document.getElementById('fNomme').addEventListener('change', function(e){ state.
 document.getElementById('fSort').addEventListener('change', function(e){ state.sort=e.target.value; renderCards(); });
 document.getElementById('resetBtn').addEventListener('click', function(){
   state.q=''; state.pays=''; state.cat=''; state.preuve=''; state.nomme=''; state.sort='date-desc';
-  qEl.value=''; ['fPays','fCat','fPreuve','fNomme'].forEach(function(id){ document.getElementById(id).value=''; });
-  document.getElementById('fSort').value='date-desc';
-  renderCards();
+  qEl.value=''; buildSelects(); renderCards();
 });
 var sqEl = document.getElementById('sq');
 sqEl.addEventListener('input', function(){ state.sq=sqEl.value; renderSources(); });
@@ -2327,13 +2451,14 @@ document.addEventListener('keydown', function(e){
 });
 
 initTheme();
-document.getElementById('subtitle').textContent = DATA.about.etat;
-fillSelect('fPays', DATA.entries.map(function(e){return e.pays;}));
-fillSelect('fCat', DATA.entries.map(function(e){return e.categorie;}));
-fillSelect('fPreuve', DATA.entries.map(function(e){return e.preuve;}));
-fillSelect('fNomme', DATA.entries.map(function(e){return e['nomme'];}));
-renderStats(); renderCards(); renderPistes(); renderSources(); renderRech(); renderAbout();
-document.getElementById('footer').innerHTML = 'Catalogue « Covid long à l\'écran » — '+DATA.entries.length+' entrées, '+DATA.sources.length+' sources · Données du classeur de recherche, mises à jour le 2026-12-23 · Aucun programme n\'a été visionné : tout repose sur des synopsis, articles et bases de données · Raccourci <span class="kbd">/</span> pour rechercher';
+var savedLang = 'fr'; try{ savedLang = localStorage.getItem('lang') || 'fr'; }catch(e){}
+var hp = parseHash();
+state.lang = (hp.lang==='en'||hp.lang==='fr') ? hp.lang : savedLang;
+document.getElementById('langBtn').textContent = state.lang==='fr' ? 'EN' : 'FR';
+document.documentElement.setAttribute('lang', state.lang);
+updateStaticLabels(); buildSelects(); renderAll();
+switchTab(hp.tab || 'catalogue', true);
+updateHash();
 </script>
 </body>
 </html>
